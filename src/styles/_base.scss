@@ -1,0 +1,18 @@
+@use 'variables' as v;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: v.$color-background;
+  color: v.$color-text;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+h1,
+h2 {
+  line-height: 1.25;
+}

@@ -38,10 +38,11 @@ npm run preview
 ```text
 backend/              Notas sobre la API externa
 docs/                 Plan y documentación técnica
+public/               Recursos estáticos: favicon de la pestaña
 src/
   api/                Futuros servicios HTTP
   components/         Futuros componentes del DOM
-  styles/             Estilos SCSS modulares
+  styles/             Variables, base, distribución y estilos de componentes
   utils/              Futuras utilidades
   main.js             Entrada de la aplicación
 .env.example          Plantilla pública de configuración
@@ -52,8 +53,16 @@ package-lock.json     Versiones reproducibles de las dependencias
 
 Consultar [el alcance y próximos pasos](docs/PLAN.md) y [la preparación de la API](docs/API_SETUP.md).
 
+## Organización del código
+
+`index.html` contiene la estructura semántica y referencia el favicon `public/react.svg`. El icono de React es un recurso visual; la aplicación utiliza JavaScript modular.
+
+`src/main.js` carga los estilos e inicializa el estado de la pantalla. `src/styles/main.scss` reúne los estilos: `_variables.scss` define los valores compartidos, `_base.scss` las reglas generales, `_layout.scss` la distribución y `components/_welcome.scss` la tarjeta de bienvenida. Los futuros servicios HTTP irán en `api/`, el renderizado dinámico en `components/` y los helpers en `utils/`.
+
+`.editorconfig` fija UTF-8, dos espacios y finales de línea LF para mantener un formato uniforme. `package-lock.json` lo genera NPM y se versiona para reproducir las dependencias.
+
 ## Primer commit y GitHub
 
-Mensaje propuesto: `chore: initialize project structure with vite and sass`.
+Primer commit: `chore: initialize project structure with vite and sass`.
 
-El repositorio remoto de GitHub se conectará cuando se disponga de su URL. Versionar el código fuente y `package-lock.json`; las dependencias, la compilación y los archivos `.env` locales están excluidos mediante `.gitignore`.
+Repositorio: [hugolopeznovillo-rgb/D-SER-PROYECTO-C-1EV](https://github.com/hugolopeznovillo-rgb/D-SER-PROYECTO-C-1EV), conectado como `origin` en la rama `main`. Versionar el código fuente y `package-lock.json`; las dependencias, la compilación y los archivos `.env` locales están excluidos mediante `.gitignore`.

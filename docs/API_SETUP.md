@@ -1,32 +1,60 @@
-# Preparación de la API de Flask
+# API Flask y conexión con el frontend
 
-## Estado de esta entrega
+## Arranque local
 
-Este primer commit prepara el frontend. El backend todavía no se ha clonado, iniciado ni probado. No hay endpoints verificados desde esta aplicación.
+Requisitos: Docker Desktop con Compose y Node.js 22.12 o posterior. El backend debe estar en `backend/api-citas-flask/` (repositorio de referencia: [andriufit/api-citas-flask](https://github.com/andriufit/api-citas-flask)).
 
-Fuente de referencia: [andriufit/api-citas-flask](https://github.com/andriufit/api-citas-flask). Su README describe Flask, MongoDB, autenticación JWT y un despliegue con Docker y Nginx.
+Desde la raíz del proyecto:
 
-## Próxima sesión: instalación y arranque
-
-Según el README oficial, la vía con Docker es:
-
-```sh
-git clone https://github.com/andriufit/api-citas-flask.git backend/api-citas-flask
-cd backend/api-citas-flask
-docker compose up --build
+```powershell
+docker compose -f backend/api-citas-flask/docker-compose.yml up --build -d
+Copy-Item .env.example .env
+npm ci
+npm run dev
 ```
 
-Requiere tener Docker con Compose instalado y en ejecución. Antes de arrancar, revisar el README y la configuración del repositorio descargado.
+La API y Swagger se publican en `http://localhost:5001`; Vite muestra la dirección del frontend en la terminal, normalmente `http://localhost:5173`. `VITE_API_URL` en `.env` permite cambiar el origen de la API. Flask habilita CORS y Nginx reenvía las peticiones a la API.
 
-La documentación Swagger se anuncia en `http://localhost:5001/apidocs/`. El archivo `.env.example` del frontend usa ese puerto como referencia. El arranque directo con Python tiene otros requisitos (Python, MongoDB, dependencias y migración inicial); se documentará cuando se elija y pruebe esa vía.
+Para comprobar contenedores y logs:
 
-## Exploración pendiente
+```powershell
+docker compose -f backend/api-citas-flask/docker-compose.yml ps
+docker compose -f backend/api-citas-flask/docker-compose.yml logs --tail 100
+```
 
-1. Registrar la revisión del backend y el entorno utilizados.
-2. Levantar el servidor y consultar todas las operaciones de Swagger.
-3. Probar registro, inicio de sesión y autorización JWT.
-4. Inventariar todos los endpoints reales: método, ruta, permisos, cabeceras, parámetros, cuerpo y respuesta.
-5. Registrar ejemplos reproducibles, códigos HTTP y errores observados, sin credenciales ni tokens reales.
-6. Comprobar el acceso desde Vite y resolver CORS o configurar un proxy de desarrollo si procede.
+Para detener los servicios sin borrar los datos de MongoDB:
 
-El README oficial menciona `POST /register` y `POST /login`; su contrato y el resto de rutas quedan pendientes de verificación. No se presuponen métodos PUT/PATCH ni nombres de campos a partir del plan.
+```powershell
+docker compose -f backend/api-citas-flask/docker-compose.yml down
+```
+
+Swagger: `http://localhost:5001/apidocs/`. El proyecto incluye los centros de ejemplo y el usuario local `admin` / `admin123`; cambia esas credenciales antes de cualquier despliegue no local.
+
+## Integración disponible
+
+El cliente de `src/api/client.js` consulta la especificación de Swagger al iniciar para mostrar si la API está conectada, y envía el token JWT en `Authorization: Bearer ...` a las rutas protegidas. La sesión se conserva en `sessionStorage`.
+
+La interfaz permite registrarse e iniciar sesión, consultar perfil y centros, reservar citas futuras y cancelar las propias. El alta de cita convierte la fecha del formulario al formato que exige la API (`DD/MM/YYYY HH:00:00`).
+
+| Operación | Método y ruta | Autenticación |
+|---|---|---|
+| Comprobar conexión / obtener contrato | `GET /apispec_1.json` | No |
+| Registrar usuario | `POST /register` | No |
+| Iniciar sesión | `POST /login` | No |
+| Consultar perfil | `GET /profile` | JWT |
+| Consultar centros | `GET /centers` | JWT |
+| Consultar citas propias | `GET /date/getByUser` | JWT |
+| Reservar cita | `POST /date/create` | JWT |
+| Cancelar cita propia | `POST /date/delete` | JWT |
+
+El backend también expone `POST /date/getByDay` y `GET /dates`, disponibles en Swagger pero no necesarios para los flujos actuales de la interfaz.
+
+## Verificación manual
+
+1. Confirma que `docker compose ... ps` muestre MongoDB y API como `healthy` y Nginx como `running`.
+2. Abre `http://localhost:5001/apidocs/` y la URL de Vite.
+3. Comprueba el indicador **API conectada** e inicia sesión con la cuenta local de demostración o regístrate.
+4. Reserva una cita futura en un centro de ejemplo, comprueba que aparece en la agenda y cancélala.
+5. Si la API no está disponible, la pantalla muestra el error de conexión en lugar de simular una respuesta.
+
+No se deben guardar tokens, contraseñas ni datos reales de pacientes en la documentación.

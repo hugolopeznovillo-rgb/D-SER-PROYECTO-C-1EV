@@ -1,28 +1,25 @@
 # D-SER · Gestión de citas médicas
 
-Frontend académico para la opción C, basado en la [API de citas en Flask](https://github.com/andriufit/api-citas-flask).
+Aplicación académica de gestión de citas médicas para la opción C, conectada a la [API de citas en Flask](https://github.com/andriufit/api-citas-flask), MongoDB y Nginx mediante Docker Compose.
 
-Estado: estructura inicial ejecutable con HTML5, JavaScript modular, Vite y Sass. La integración con el backend está pendiente.
+Incluye registro e inicio de sesión, consulta del perfil y centros, reserva y cancelación de citas propias.
 
-## Arranque local
+## Arranque local completo
 
-Requisitos: Node.js 22.12 o superior y NPM. Se recomienda Node.js 24 LTS.
+Requisitos: Docker Desktop con Compose, Node.js 22.12 o superior y NPM.
 
-```sh
-npm ci
-```
-
-Copiar `.env.example` a `.env`. En PowerShell:
+Desde la raíz del proyecto, en PowerShell:
 
 ```powershell
+docker compose -f backend/api-citas-flask/docker-compose.yml up --build -d
 Copy-Item .env.example .env
-```
-
-```sh
+npm ci
 npm run dev
 ```
 
-Abrir la dirección que indique Vite en la terminal. Esta pantalla inicial funciona sin backend. `VITE_API_URL` queda preparada para la futura integración; todavía no se realizan peticiones HTTP.
+Abre la URL de Vite que aparece en la terminal. La API y Swagger están disponibles en `http://localhost:5001`. El usuario local de demostración es `admin` / `admin123`; también puedes crear una cuenta desde la interfaz.
+
+Para detener los contenedores sin borrar la base de datos: `docker compose -f backend/api-citas-flask/docker-compose.yml down`.
 
 ## Compilación
 
@@ -36,28 +33,26 @@ npm run preview
 ## Estructura
 
 ```text
-backend/              Notas sobre la API externa
+backend/              API Flask (requiere estar disponible localmente)
 docs/                 Plan y documentación técnica
 public/               Recursos estáticos: favicon de la pestaña
 src/
-  api/                Futuros servicios HTTP
-  components/         Futuros componentes del DOM
+  api/                Cliente HTTP y endpoints de la API
   styles/             Variables, base, distribución y estilos de componentes
-  utils/              Futuras utilidades
-  main.js             Entrada de la aplicación
+  main.js             Interfaz, autenticación y flujos de citas
 .env.example          Plantilla pública de configuración
 index.html            Estructura HTML inicial
 package.json          Scripts y dependencias
 package-lock.json     Versiones reproducibles de las dependencias
 ```
 
-Consultar [el alcance y próximos pasos](docs/PLAN.md) y [la preparación de la API](docs/API_SETUP.md).
+Consultar [el alcance y próximos pasos](docs/PLAN.md) y [la configuración y verificación de la API](docs/API_SETUP.md).
 
 ## Organización del código
 
 `index.html` contiene la estructura semántica y referencia el favicon `public/react.svg`. El icono de React es un recurso visual; la aplicación utiliza JavaScript modular.
 
-`src/main.js` carga los estilos e inicializa el estado de la pantalla. `src/styles/main.scss` reúne los estilos: `_variables.scss` define los valores compartidos, `_base.scss` las reglas generales, `_layout.scss` la distribución y `components/_welcome.scss` la tarjeta de bienvenida. Los futuros servicios HTTP irán en `api/`, el renderizado dinámico en `components/` y los helpers en `utils/`.
+`src/main.js` conecta el cliente de `src/api/client.js` con los flujos de autenticación, perfil, centros y citas. `src/styles/main.scss` reúne los estilos: `_variables.scss` define los valores compartidos, `_base.scss` las reglas generales, `_layout.scss` la distribución y `components/_application.scss` los formularios y la agenda.
 
 `.editorconfig` fija UTF-8, dos espacios y finales de línea LF para mantener un formato uniforme. `package-lock.json` lo genera NPM y se versiona para reproducir las dependencias.
 

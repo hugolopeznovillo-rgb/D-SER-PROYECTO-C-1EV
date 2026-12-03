@@ -1,8 +1,6 @@
 @use '../variables' as v;
 
 .page-content { justify-content: center; }
-.api-docs-link { color: v.$color-primary; font-size: .8rem; font-weight: 600; text-decoration: none; }
-.api-docs-link:hover { text-decoration: underline; }
 .app-panel {
   padding: clamp(1.25rem, 3vw, 2rem);
   background: v.$color-surface;
@@ -10,7 +8,6 @@
   border-radius: 1rem;
   box-shadow: 0 12px 35px #284f3808;
 }
-.auth-panel { width: min(100%, 35rem); margin-inline: auto; }
 .panel-intro { margin-bottom: 1.4rem; }
 .panel-intro .eyebrow { margin-bottom: .65rem; }
 .panel-intro h1, .panel-intro h2, .dashboard-heading h1 { font-size: clamp(1.5rem, 3vw, 2.15rem); letter-spacing: -.04em; font-weight: 650; }
@@ -19,7 +16,6 @@
 .api-indicator > span { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .api-indicator.is-online { color: #246843; background: #e8f4e9; }
 .api-indicator.is-offline { color: #8d4035; background: #fff0ec; }
-.auth-panel > .api-indicator { margin-bottom: 1rem; }
 .app-alert { margin-block: 1rem; padding: .8rem 1rem; border-radius: .65rem; font-size: .85rem; }
 .app-alert--error { color: #8d302b; background: #fff0ec; border: 1px solid #f4d0c8; }
 .app-alert--success { color: #246843; background: #eaf5e9; border: 1px solid #d5e9d4; }
@@ -47,7 +43,7 @@
 .auth-switch { margin-top: 1.15rem; color: #63756e; font-size: .82rem; text-align: center; }
 .text-button { padding: .25rem; border: 0; background: none; color: v.$color-primary; font: inherit; font-weight: 700; cursor: pointer; }
 .text-button:hover { text-decoration: underline; }
-.demo-hint, .form-note { margin-top: 1rem; color: #63756e; font-size: .75rem; line-height: 1.6; }
+.form-note { margin-top: 1rem; color: #63756e; font-size: .75rem; line-height: 1.6; }
 .dashboard { width: min(100%, 68rem); margin-inline: auto; }
 .dashboard-heading { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem; }
 .dashboard-heading .eyebrow { margin-bottom: .55rem; }
@@ -62,7 +58,6 @@
 .empty-state { padding: 1.25rem; border: 1px dashed #cad7cc; border-radius: .7rem; color: #63756e; font-size: .85rem; text-align: center; }
 @media (max-width: 760px) {
   .page-header { flex-wrap: wrap; }
-  .api-docs-link { margin-left: auto; }
   .dashboard-heading { align-items: flex-start; flex-direction: column; }
   .dashboard-actions { width: 100%; justify-content: space-between; }
   .dashboard-grid { grid-template-columns: 1fr; }

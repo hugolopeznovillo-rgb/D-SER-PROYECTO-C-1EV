@@ -17,10 +17,14 @@ async function request(path, { method = 'GET', body } = {}) {
       method,
       headers,
       body: body === undefined ? undefined : JSON.stringify(body),
+      signal: AbortSignal.timeout(15000),
     });
   } catch (error) {
+    if (error.name === 'TimeoutError') {
+      throw new Error('El servidor está tardando demasiado. Inténtalo de nuevo en unos segundos.');
+    }
     if (error instanceof TypeError) {
-      throw new Error(`No se pudo conectar con la API (${API_BASE_URL}). Comprueba que Docker está levantado.`);
+      throw new Error('No pudimos conectar con el servidor. Comprueba la conexión e inténtalo de nuevo.');
     }
     throw error;
   }
@@ -52,7 +56,6 @@ async function request(path, { method = 'GET', body } = {}) {
 }
 
 export const api = {
-  checkConnection: () => request('/apispec_1.json'),
   login: (credentials) => request('/login', { method: 'POST', body: credentials }),
   register: (details) => request('/register', { method: 'POST', body: details }),
   getProfile: () => request('/profile'),

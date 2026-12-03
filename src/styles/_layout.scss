@@ -14,13 +14,12 @@
 .brand-copy { display: flex; flex-direction: column; }
 .brand-copy strong { font-size: 1.7rem; letter-spacing: -.07em; line-height: 1.1; }
 .brand-copy > span { font-size: .75rem; color: #63756e; margin-top: .2rem; }
-.project-label { display: flex; align-items: center; gap: 1rem; color: #63756e; font-size: .8rem; }
-.project-label span { padding: .3rem .8rem; background: #eef4ed; border-radius: 2rem; color: v.$color-primary; }
+.header-caption { color: #63756e; font-size: .8rem; }
 .page-content { flex: 1; display: flex; flex-direction: column; padding-block: clamp(1.5rem, 3vw, 3rem); gap: clamp(2rem, 3vw, 3rem); }
 .page-footer { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.1rem; font-size: .75rem; color: #63756e; border-top: 1px solid v.$color-border; }
 @media (max-width: 600px) {
   .page-header { padding-block: 1rem; }
-  .project-label { font-size: .7rem; flex-direction: column; align-items: flex-end; gap: .3rem; }
+  .header-caption { display: none; }
   .brand img { width: 44px; height: 44px; }
   .page-footer { flex-direction: column; gap: .2rem; }
 }

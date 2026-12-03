@@ -1,5 +1,7 @@
 import './styles/main.scss';
 import { api } from './api/client.js';
+import { authView } from './components/AuthView.js';
+import { escapeHtml } from './utils/escapeHtml.js';
 
 const app = document.querySelector('#app');
 const state = {
@@ -9,16 +11,6 @@ const state = {
   centers: [],
   appointments: [],
 };
-
-function escapeHtml(value = '') {
-  return String(value).replace(/[&<>"']/g, (character) => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;',
-  })[character]);
-}
 
 function todayAsInputValue() {
   const now = new Date();
@@ -38,39 +30,17 @@ function alertMarkup(message = '', type = 'error') {
 }
 
 function renderAuth(message = '', messageType = 'error') {
-  const isRegister = state.mode === 'register';
-  app.innerHTML = `
-    <section class="app-panel auth-panel" aria-labelledby="auth-title">
-      <div class="panel-intro">
-        <p class="eyebrow">CUIDA DE TU TIEMPO</p>
-        <h1 id="auth-title">${isRegister ? 'Crea tu cuenta' : 'Bienvenido de nuevo'}</h1>
-        <p>${isRegister ? 'Regístrate para empezar a gestionar tus citas.' : 'Inicia sesión para consultar y reservar tus citas.'}</p>
-      </div>
-      <div class="api-indicator ${state.apiConnected ? 'is-online' : 'is-offline'}" role="status">
-        <span aria-hidden="true"></span>
-        ${state.apiConnected ? 'API conectada' : 'API sin conexión'}
-      </div>
-      ${alertMarkup(message, messageType)}
-      <form id="auth-form" class="app-form">
-        ${isRegister ? `
-          <div class="form-grid">
-            <label>Nombre<input name="name" autocomplete="given-name" maxlength="80"></label>
-            <label>Apellidos<input name="lastname" autocomplete="family-name" maxlength="100"></label>
-          </div>
-          <label>Correo electrónico<input name="email" type="email" autocomplete="email"></label>
-          <label>Teléfono<input name="phone" type="tel" autocomplete="tel"></label>
-        ` : ''}
-        <label>Usuario<input name="username" autocomplete="username" required maxlength="80"></label>
-        <label>Contraseña<input name="password" type="password" autocomplete="${isRegister ? 'new-password' : 'current-password'}" required minlength="1"></label>
-        <button class="button button--primary" type="submit">${isRegister ? 'Crear cuenta' : 'Iniciar sesión'}</button>
-      </form>
-      <p class="auth-switch">
-        ${isRegister ? '¿Ya tienes una cuenta?' : '¿Aún no tienes cuenta?'}
-        <button class="text-button" type="button" data-mode="${isRegister ? 'login' : 'register'}">${isRegister ? 'Inicia sesión' : 'Regístrate'}</button>
-      </p>
-      ${!isRegister ? '<p class="demo-hint">Prueba la API con el usuario de demostración <strong>admin</strong> y contraseña <strong>admin123</strong>.</p>' : ''}
-    </section>
-  `;
+  app.innerHTML = authView({ mode: state.mode, message, messageType });
+}
+
+function showAuthError(message) {
+  const feedback = app.querySelector('#auth-feedback');
+  if (!feedback) return;
+  feedback.textContent = message;
+  feedback.className = 'app-alert app-alert--error';
+  feedback.setAttribute('role', 'alert');
+  feedback.hidden = false;
+  feedback.focus();
 }
 
 function renderDashboard(message = '', messageType = 'success') {
@@ -179,8 +149,16 @@ async function refreshAfterAction(message) {
 }
 
 function setFormBusy(form, busy) {
+  form.setAttribute('aria-busy', String(busy));
+  const fields = form.querySelector('fieldset');
+  if (fields) fields.disabled = busy;
+  const modeButton = app.querySelector('[data-mode]');
+  if (modeButton) modeButton.disabled = busy;
+  const progress = form.querySelector('.auth-progress');
+  if (progress) progress.textContent = busy ? 'Un momento, estamos comprobando tus datos…' : '';
   const button = form.querySelector('button[type="submit"]');
   if (button) {
+    button.dataset.label ||= button.textContent;
     button.disabled = busy;
     button.textContent = busy ? 'Conectando…' : button.dataset.label;
   }
@@ -192,7 +170,13 @@ app.addEventListener('submit', async (event) => {
   event.preventDefault();
 
   if (form.id === 'auth-form') {
+    if (form.getAttribute('aria-busy') === 'true') return;
     const values = Object.fromEntries(new FormData(form));
+    if (!values.username.trim()) {
+      showAuthError('Introduce tu nombre de usuario.');
+      return;
+    }
+    values.username = values.username.trim();
     const submitButton = form.querySelector('button[type="submit"]');
     submitButton.dataset.label = submitButton.textContent;
     setFormBusy(form, true);
@@ -209,7 +193,10 @@ app.addEventListener('submit', async (event) => {
         await loadDashboard();
       }
     } catch (error) {
-      renderAuth(error.message);
+      if (state.mode === 'login') sessionStorage.removeItem('access_token');
+      showAuthError(error.message);
+    } finally {
+      if (form.isConnected) setFormBusy(form, false);
     }
     return;
   }
@@ -245,6 +232,18 @@ app.addEventListener('click', async (event) => {
   const button = event.target.closest('button');
   if (!button) return;
 
+  if (button.disabled) return;
+
+  if (button.hasAttribute('data-toggle-password')) {
+    const input = app.querySelector('#auth-password');
+    const reveal = input.type === 'password';
+    input.type = reveal ? 'text' : 'password';
+    button.textContent = reveal ? 'Ocultar' : 'Mostrar';
+    button.setAttribute('aria-label', reveal ? 'Ocultar contraseña' : 'Mostrar contraseña');
+    button.setAttribute('aria-pressed', String(reveal));
+    return;
+  }
+
   if (button.dataset.mode) {
     state.mode = button.dataset.mode;
     renderAuth();
@@ -273,26 +272,20 @@ app.addEventListener('click', async (event) => {
 });
 
 async function start() {
-  try {
-    await api.checkConnection();
-    state.apiConnected = true;
-  } catch (error) {
-    state.apiConnected = false;
-    renderAuth(error.message);
-    return;
-  }
+  // El formulario aparece de inmediato, incluso cuando el backend no responde.
+  renderAuth();
+  if (!sessionStorage.getItem('access_token')) return;
 
-  const token = sessionStorage.getItem('access_token');
-  if (!token) {
-    renderAuth();
-    return;
-  }
-
+  setFormBusy(app.querySelector('#auth-form'), true);
   try {
     await loadDashboard();
   } catch (error) {
-    sessionStorage.removeItem('access_token');
-    renderAuth(error.message);
+    if (error.status === 401 || error.status === 422) {
+      sessionStorage.removeItem('access_token');
+      renderAuth('Tu sesión ha caducado. Vuelve a iniciar sesión.');
+    } else {
+      renderAuth('No pudimos recuperar tu sesión. Comprueba la conexión e inténtalo de nuevo.');
+    }
   }
 }
 

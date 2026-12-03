@@ -4,6 +4,8 @@
 
 Requisitos: Docker Desktop con Compose y Node.js 22.12 o posterior. El backend debe estar en `backend/api-citas-flask/` (repositorio de referencia: [andriufit/api-citas-flask](https://github.com/andriufit/api-citas-flask)).
 
+Si todavía no tienes el backend, clónalo desde la raíz con `git clone https://github.com/andriufit/api-citas-flask.git backend/api-citas-flask`. Esta copia está excluida del repositorio del frontend mediante `.gitignore`.
+
 Desde la raíz del proyecto:
 
 ```powershell
@@ -32,7 +34,9 @@ Swagger: `http://localhost:5001/apidocs/`. El proyecto incluye los centros de ej
 
 ## Integración disponible
 
-El cliente de `src/api/client.js` consulta la especificación de Swagger al iniciar para mostrar si la API está conectada, y envía el token JWT en `Authorization: Bearer ...` a las rutas protegidas. La sesión se conserva en `sessionStorage`.
+El cliente de `src/api/client.js` envía el token JWT en `Authorization: Bearer ...` a las rutas protegidas. La sesión se conserva en `sessionStorage`. El formulario de acceso se muestra sin esperar al backend; si existe una sesión, se intenta recuperar el perfil y la agenda. Las peticiones tienen un tiempo máximo de espera de 15 segundos para recibir respuesta.
+
+La vista de acceso y registro está en `src/components/AuthView.js`. Permite mostrar u ocultar la contraseña y conserva los campos cuando falla un envío. Durante la petición se bloquean el formulario y el cambio entre acceso y registro para evitar envíos duplicados.
 
 La interfaz permite registrarse e iniciar sesión, consultar perfil y centros, reservar citas futuras y cancelar las propias. El alta de cita convierte la fecha del formulario al formato que exige la API (`DD/MM/YYYY HH:00:00`).
 
@@ -53,8 +57,8 @@ El backend también expone `POST /date/getByDay` y `GET /dates`, disponibles en 
 
 1. Confirma que `docker compose ... ps` muestre MongoDB y API como `healthy` y Nginx como `running`.
 2. Abre `http://localhost:5001/apidocs/` y la URL de Vite.
-3. Comprueba el indicador **API conectada** e inicia sesión con la cuenta local de demostración o regístrate.
+3. Inicia sesión con la cuenta local de demostración o regístrate. Prueba también credenciales incorrectas: debe aparecer un error, conservar los campos y permitir otro intento.
 4. Reserva una cita futura en un centro de ejemplo, comprueba que aparece en la agenda y cancélala.
-5. Si la API no está disponible, la pantalla muestra el error de conexión en lugar de simular una respuesta.
+5. Si la API no está disponible, el formulario sigue visible y muestra un error al enviar. Comprueba el botón de mostrar contraseña, el acceso con teclado y la vista en móvil.
 
 No se deben guardar tokens, contraseñas ni datos reales de pacientes en la documentación.

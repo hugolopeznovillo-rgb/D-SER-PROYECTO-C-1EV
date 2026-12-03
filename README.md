@@ -1,6 +1,6 @@
 # D-SER · Gestión de citas médicas
 
-Aplicación académica de gestión de citas médicas para la opción C, conectada a la [API de citas en Flask](https://github.com/andriufit/api-citas-flask), MongoDB y Nginx mediante Docker Compose.
+Aplicación de gestión de citas médicas, conectada a la [API de citas en Flask](https://github.com/andriufit/api-citas-flask), MongoDB y Nginx mediante Docker Compose.
 
 Incluye registro e inicio de sesión, consulta del perfil y centros, reserva y cancelación de citas propias.
 
@@ -34,10 +34,12 @@ npm run preview
 
 ```text
 backend/              API Flask (requiere estar disponible localmente)
-docs/                 Plan y documentación técnica
+docs/                 Documentación técnica API_SETUP.md
 public/               Recursos estáticos: favicon de la pestaña
 src/
   api/                Cliente HTTP y endpoints de la API
+  components/         Vistas de la interfaz, incluido el acceso
+  utils/              Utilidades compartidas
   styles/             Variables, base, distribución y estilos de componentes
   main.js             Interfaz, autenticación y flujos de citas
 .env.example          Plantilla pública de configuración
@@ -46,15 +48,17 @@ package.json          Scripts y dependencias
 package-lock.json     Versiones reproducibles de las dependencias
 ```
 
-Consultar [el alcance y próximos pasos](docs/PLAN.md) y [la configuración y verificación de la API](docs/API_SETUP.md).
+Consultar [la configuración y verificación de la API](docs/API_SETUP.md).
 
 ## Organización del código
 
-`index.html` contiene la estructura semántica y referencia el favicon `public/react.svg`. El icono de React es un recurso visual; la aplicación utiliza JavaScript modular.
+`index.html` contiene la estructura semántica y referencia el favicon `public/logo.svg`. La aplicación utiliza JavaScript modular.
 
-`src/main.js` conecta el cliente de `src/api/client.js` con los flujos de autenticación, perfil, centros y citas. `src/styles/main.scss` reúne los estilos: `_variables.scss` define los valores compartidos, `_base.scss` las reglas generales, `_layout.scss` la distribución y `components/_application.scss` los formularios y la agenda.
+`src/components/AuthView.js` construye la vista de acceso y registro; `src/utils/escapeHtml.js` escapa el contenido dinámico. `src/main.js` gestiona los eventos y conecta el cliente de `src/api/client.js` con los flujos de autenticación, perfil, centros y citas. `src/styles/main.scss` reúne los estilos: `_variables.scss` define los valores compartidos, `_base.scss` las reglas generales, `_layout.scss` la distribución y `components/_application.scss` los formularios y la agenda. `components/_auth.scss` contiene el diseño adaptable de acceso y registro.
 
 `.editorconfig` fija UTF-8, dos espacios y finales de línea LF para mantener un formato uniforme. `package-lock.json` lo genera NPM y se versiona para reproducir las dependencias.
+
+`vite.config.js` mantiene legible la compilación, genera `assets/app.js` y `assets/estilos.css` y desactiva el polyfill de precarga de módulos.
 
 ## Primer commit y GitHub
 

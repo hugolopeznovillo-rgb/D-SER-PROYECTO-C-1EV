@@ -58,6 +58,10 @@ Al elegir centro y fecha, la interfaz consulta `POST /date/getByDay` con el camp
 
 ## Verificación manual
 
+Se verificó el arranque en una carpeta temporal con los archivos de entrega, la revisión `e4fb3d7e63c9522a33c63424443749d69fc99ad4` del backend y una base MongoDB vacía. Se usaron puertos independientes para convivir con la instancia de desarrollo. Compose levantó los tres servicios, la instalación con `npm ci` y la compilación finalizaron correctamente, y tanto Vite como la especificación de la API respondieron con HTTP 200.
+
+En Chrome se simularon respuestas 401 al crear un centro, consultar horas y abrir la actividad. En los tres casos se eliminó el token y apareció el formulario de acceso. Con una respuesta de reserva retardada se comprobó el bloqueo de los campos y un único envío. Una hora pasada mostró el aviso con estilo de error.
+
 **Campos utilizados.** En el registro, el navegador convierte la fecha de nacimiento opcional al formato `DD/MM/YYYY` de Flask. «Mi perfil» muestra usuario, nombre, apellidos, fecha de nacimiento, correo y teléfono de la sesión. El selector de centros incluye nombre, dirección y teléfono cuando están disponibles. Cada cita propia muestra centro, fecha y momento de creación. El resumen global solo cuenta reservas por centro. Flask filtra las canceladas antes de responder.
 
 Se comprobó en Chrome el registro con apellidos y fecha de nacimiento, el inicio de sesión y la lectura de ambos campos desde el perfil real. Se retiró la cuenta de prueba.

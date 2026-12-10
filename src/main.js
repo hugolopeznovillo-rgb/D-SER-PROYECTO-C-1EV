@@ -21,6 +21,15 @@ function renderAuth(message = '', messageType = 'error') {
   app.innerHTML = authView({ mode: state.mode, message, messageType });
 }
 
+function handleExpiredSession(error) {
+  if (error.status !== 401) return false;
+  sessionStorage.removeItem('access_token');
+  state.mode = 'login';
+  state.profile = null;
+  renderAuth('La sesión ha caducado. Inicia sesión de nuevo.');
+  return true;
+}
+
 function showAuthError(message) {
   const feedback = app.querySelector('#auth-feedback');
   if (!feedback) return;
@@ -37,7 +46,7 @@ function renderDashboard(message = '', messageType = 'success') {
 }
 
 app.addEventListener('change', ({ target }) => {
-  if (target.matches('#booking-form [name=center], #booking-form [name=day]')) updateHours(target.form);
+  if (target.matches('#booking-form [name=center], #booking-form [name=day]')) updateHours(target.form, handleExpiredSession);
 });
 
 app.addEventListener('toggle', async ({ target }) => {
@@ -52,7 +61,7 @@ app.addEventListener('toggle', async ({ target }) => {
     output.innerHTML = Array.from(totals, ([name, count]) =>
       `<div><span>${escapeHtml(name)}</span><strong>${count}</strong></div>`).join('') || 'Sin centros registrados.';
   } catch (error) {
-    output.textContent = error.message;
+    if (!handleExpiredSession(error)) output.textContent = error.message;
   }
 }, true);
 
@@ -73,11 +82,7 @@ async function refreshAfterAction(message) {
   try {
     await loadDashboard(message, 'error');
   } catch (error) {
-    if (error.status === 401) {
-      sessionStorage.removeItem('access_token');
-      renderAuth('La sesión ha caducado. Inicia sesión de nuevo.');
-      return;
-    }
+    if (handleExpiredSession(error)) return;
 
     state.apiConnected = false;
     renderDashboard(`${message} No se pudieron actualizar los datos: ${error.message}`, 'error');
@@ -153,11 +158,11 @@ app.addEventListener('submit', async (event) => {
       select.disabled = false;
       select.value = center.name;
       booking.querySelector('.form-note:not([data-hours-status])')?.remove();
-      updateHours(booking);
+      updateHours(booking, handleExpiredSession);
       form.reset();
       feedback.textContent = 'Centro creado y seleccionado para reservar.';
     } catch (error) {
-      feedback.textContent = error.message;
+      if (!handleExpiredSession(error)) feedback.textContent = error.message;
     } finally {
       setFormBusy(form, false);
     }
@@ -165,12 +170,13 @@ app.addEventListener('submit', async (event) => {
   }
 
   if (form.id === 'booking-form') {
+    if (form.getAttribute('aria-busy') === 'true') return;
     const values = Object.fromEntries(new FormData(form));
     const [year, month, day] = values.day.split('-');
     const date = `${day}/${month}/${year} ${values.hour}:00:00`;
     const selected = new Date(`${values.day}T${values.hour}:00`);
     if (selected <= new Date()) {
-      renderDashboard('Elige una fecha y hora futuras.');
+      renderDashboard('Elige una fecha y hora futuras.', 'error');
       return;
     }
 
@@ -181,10 +187,7 @@ app.addEventListener('submit', async (event) => {
       await api.createAppointment({ center: values.center, date });
       await loadDashboard('Cita reservada correctamente.', 'success');
     } catch (error) {
-      if (error.status === 401) {
-        sessionStorage.removeItem('access_token');
-        renderAuth('La sesión ha caducado. Inicia sesión de nuevo.');
-      } else {
+      if (!handleExpiredSession(error)) {
         await refreshAfterAction(error.message);
       }
     }
@@ -197,7 +200,7 @@ app.addEventListener('click', async (event) => {
 
   if (button.disabled) return;
   if (button.hasAttribute('data-retry-hours')) {
-    await updateHours(button.form);
+    await updateHours(button.form, handleExpiredSession);
     return;
   }
 
@@ -238,10 +241,7 @@ app.addEventListener('click', async (event) => {
       await api.cancelAppointment({ date, center });
       await loadDashboard('Cita cancelada correctamente.', 'success');
     } catch (error) {
-      if (error.status === 401) {
-        sessionStorage.removeItem('access_token');
-        renderAuth('La sesión ha caducado. Inicia sesión de nuevo.');
-      } else {
+      if (!handleExpiredSession(error)) {
         await refreshAfterAction(error.message);
       }
     }

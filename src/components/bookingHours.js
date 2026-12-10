@@ -1,6 +1,7 @@
 import { api } from '../api/client.js';
 
-export async function updateHours(form) {
+export async function updateHours(form, handleExpiredSession) {
+  if (form.getAttribute('aria-busy') === 'true') return;
   const { center, day, hour } = form.elements;
   const selectedCenter = center.value;
   const selectedDay = day.value;
@@ -13,7 +14,7 @@ export async function updateHours(form) {
   hour.replaceChildren(new Option('Elige centro y fecha', ''));
   status.textContent = '';
   if (!selectedCenter || !selectedDay || !day.validity.valid) return;
-  status.textContent = 'Consultando horas libres…';
+  status.textContent = 'Consultando horas libresâ€¦';
   try {
     const appointments = await api.getAppointmentsByDay(selectedDay.split('-').reverse().join('/'));
     if (form.dataset.hoursRequest !== requestId) return;
@@ -31,6 +32,7 @@ export async function updateHours(form) {
     status.textContent = count ? `Horas disponibles: ${count}.` : 'Sin horas libres. Elige otra fecha o centro.';
   } catch (error) {
     if (form.dataset.hoursRequest !== requestId) return;
+    if (handleExpiredSession(error)) return;
     status.textContent = error.message;
     retry.hidden = false;
   }

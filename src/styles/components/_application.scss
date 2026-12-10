@@ -95,3 +95,4 @@
   .form-grid { grid-template-columns: 1fr; }
   .appointment-card { align-items: flex-start; flex-direction: column; }
 }
+.booking-fields { display: grid; gap: 1rem; min-width: 0; border: 0; padding: 0; margin: 0; }

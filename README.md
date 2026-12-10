@@ -11,10 +11,15 @@ Requisitos: Docker Desktop con Compose, Node.js 22.12 o superior y NPM.
 Desde la raíz del proyecto, en PowerShell:
 
 ```powershell
-# Solo la primera vez, si falta backend/api-citas-flask:
-# git clone https://github.com/andriufit/api-citas-flask.git backend/api-citas-flask
+if (-not (Test-Path backend/api-citas-flask)) {
+  git clone https://github.com/andriufit/api-citas-flask.git backend/api-citas-flask
+  if ($LASTEXITCODE -ne 0) { throw "No se pudo descargar la API" }
+  git -C backend/api-citas-flask checkout --detach e4fb3d7e63c9522a33c63424443749d69fc99ad4
+  if ($LASTEXITCODE -ne 0) { throw "No se pudo seleccionar la versión probada" }
+}
 docker compose -f backend/api-citas-flask/docker-compose.yml up --build -d --wait
-Copy-Item .env.example .env
+if ($LASTEXITCODE -ne 0) { throw "Comprueba que Docker Desktop está en ejecución" }
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 npm ci
 npm run dev
 ```

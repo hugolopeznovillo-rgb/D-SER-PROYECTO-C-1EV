@@ -57,23 +57,25 @@ export function dashboardView(state, message, messageType) {
             <p>Selecciona un centro y una hora disponible.</p>
           </div>
           <form id="booking-form" class="app-form">
-            <label>Centro médico
-              <select name="center" required ${state.centers.length ? '' : 'disabled'}>
-                <option value="">Selecciona un centro</option>${centerOptions}
-              </select>
-            </label>
-            <div class="form-grid">
-              <label>Fecha<input name="day" type="date" min="${todayAsInputValue()}" required></label>
-              <label>Hora
-                <select name="hour" required disabled>
-                  <option value="">Elige centro y fecha</option>
+            <fieldset class="booking-fields" aria-label="Datos de la reserva">
+              <label>Centro médico
+                <select name="center" required ${state.centers.length ? '' : 'disabled'}>
+                  <option value="">Selecciona un centro</option>${centerOptions}
                 </select>
               </label>
-            </div>
-            <p class="form-note" data-hours-status role="status"></p>
-            <button class="text-button" type="button" data-retry-hours hidden>Volver a consultar horas</button>
-            <button class="button button--primary" type="submit" disabled>Reservar cita</button>
-            ${state.centers.length ? '' : '<p class="form-note">La API no ha devuelto centros disponibles.</p>'}
+              <div class="form-grid">
+                <label>Fecha<input name="day" type="date" min="${todayAsInputValue()}" required></label>
+                <label>Hora
+                  <select name="hour" required disabled>
+                    <option value="">Elige centro y fecha</option>
+                  </select>
+                </label>
+              </div>
+              <p class="form-note" data-hours-status role="status"></p>
+              <button class="text-button" type="button" data-retry-hours hidden>Volver a consultar horas</button>
+              <button class="button button--primary" type="submit" disabled>Reservar cita</button>
+              ${state.centers.length ? '' : '<p class="form-note">La API no ha devuelto centros disponibles.</p>'}
+            </fieldset>
           </form>
         </section>
         <section id="mis-citas" class="app-panel appointments-panel" aria-labelledby="appointments-title">

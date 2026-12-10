@@ -60,6 +60,7 @@ export const api = {
   register: (details) => request('/register', { method: 'POST', body: details }),
   getProfile: () => request('/profile'),
   getCenters: () => request('/centers'),
+  createCenter: (center) => request('/centers', { method: 'POST', body: center }),
   getAppointments: () => request('/date/getByUser'),
   getAppointmentsByDay: (day) => request('/date/getByDay', { method: 'POST', body: { day } }),
   getAllAppointments: () => request('/dates'),

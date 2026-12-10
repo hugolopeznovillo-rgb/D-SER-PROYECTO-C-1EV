@@ -117,6 +117,16 @@ function renderDashboard(message = '', messageType = 'success') {
             <p>Reservas registradas en cada centro, incluidas las de fechas anteriores.</p>
             <div data-center-totals role="status"></div>
           </details>
+          <details class="center-summary">
+            <summary>Añadir centro médico</summary>
+            <form id="center-form" class="app-form">
+              <label>Nombre del centro<input name="name" required pattern=".*\\S.*"></label>
+              <label>Dirección<input name="address" required pattern=".*\\S.*"></label>
+              <label>Teléfono (opcional)<input name="phone" type="tel"></label>
+              <button class="button button--primary" type="submit">Guardar centro</button>
+              <p role="status"></p>
+            </form>
+          </details>
         </section>
       </div>
     </section>
@@ -166,6 +176,7 @@ app.addEventListener('change', ({ target }) => {
 app.addEventListener('toggle', async ({ target }) => {
   if (!target.matches('.center-summary') || !target.open) return;
   const output = target.querySelector('[data-center-totals]');
+  if (!output) return;
   output.textContent = 'Consultando reservas…';
   try {
     const appointments = await api.getAllAppointments();
@@ -255,6 +266,32 @@ app.addEventListener('submit', async (event) => {
       showAuthError(error.message);
     } finally {
       if (form.isConnected) setFormBusy(form, false);
+    }
+    return;
+  }
+
+  if (form.id === 'center-form') {
+    if (form.getAttribute('aria-busy') === 'true') return;
+    const center = Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, value.trim()]));
+    const feedback = form.querySelector('[role=status]');
+    setFormBusy(form, true);
+    try {
+      await api.createCenter(center);
+      if (!form.isConnected) return;
+      state.centers.push(center);
+      const booking = app.querySelector('#booking-form');
+      const select = booking.elements.center;
+      select.add(new Option(`${center.name} · ${center.address}`, center.name));
+      select.disabled = false;
+      select.value = center.name;
+      booking.querySelector('.form-note:not([data-hours-status])')?.remove();
+      updateHours(booking);
+      form.reset();
+      feedback.textContent = 'Centro creado y seleccionado para reservar.';
+    } catch (error) {
+      feedback.textContent = error.message;
+    } finally {
+      setFormBusy(form, false);
     }
     return;
   }

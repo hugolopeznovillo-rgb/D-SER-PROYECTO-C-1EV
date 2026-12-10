@@ -47,6 +47,7 @@ La interfaz permite registrarse e iniciar sesión, consultar perfil y centros, r
 | Iniciar sesión | `POST /login` | No |
 | Consultar perfil | `GET /profile` | JWT |
 | Consultar centros | `GET /centers` | JWT |
+| Crear un centro con nombre y dirección obligatorios y teléfono opcional | `POST /centers` | JWT |
 | Consultar citas propias | `GET /date/getByUser` | JWT |
 | Reservar cita | `POST /date/create` | JWT |
 | Cancelar cita propia | `POST /date/delete` | JWT |

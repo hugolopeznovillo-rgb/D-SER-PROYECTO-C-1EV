@@ -1,4 +1,5 @@
 import { escapeHtml } from '../utils/escapeHtml.js';
+import { patientProfile } from './PatientProfile.js';
 import { formatAppointmentDate, todayAsInputValue } from '../utils/dates.js';
 
 function alertMarkup(message = '', type = 'error') {
@@ -13,6 +14,7 @@ export function dashboardView(state, message, messageType) {
           <div>
             <strong>${escapeHtml(formatAppointmentDate(appointment.date))}</strong>
             <span>${escapeHtml(appointment.center)}</span>
+            ${appointment.created_at ? `<small>Reservada el ${escapeHtml(formatAppointmentDate(appointment.created_at))}</small>` : ''}
           </div>
           <button class="button button--quiet" type="button"
             data-cancel-date="${escapeHtml(appointment.date)}"
@@ -22,7 +24,7 @@ export function dashboardView(state, message, messageType) {
     : '<li class="empty-state">Todavía no tienes citas reservadas.</li>';
 
   const centerOptions = state.centers.map((center) => `
-    <option value="${escapeHtml(center.name)}">${escapeHtml(center.name)}${center.address ? ` · ${escapeHtml(center.address)}` : ''}</option>
+    <option value="${escapeHtml(center.name)}">${escapeHtml([center.name, center.address, center.phone].filter(Boolean).join(' · '))}</option>
   `).join('');
 
   return `
@@ -41,6 +43,7 @@ export function dashboardView(state, message, messageType) {
         </div>
       </div>
       ${alertMarkup(message, messageType)}
+      ${patientProfile(state.profile)}
       <nav class="agenda-nav" aria-label="Secciones de la agenda">
         <a href="#reservar">Reservar cita</a>
         <a href="#mis-citas">Mis citas</a>

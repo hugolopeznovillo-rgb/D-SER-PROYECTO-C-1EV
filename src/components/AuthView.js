@@ -1,4 +1,5 @@
 import { escapeHtml } from '../utils/escapeHtml.js';
+import { todayAsInputValue } from '../utils/dates.js';
 
 export function authView({ mode, message = '', messageType = 'error' }) {
   const isRegister = mode === 'register';
@@ -32,6 +33,7 @@ export function authView({ mode, message = '', messageType = 'error' }) {
               </div>
               <label for="auth-email">Correo electrónico<input id="auth-email" name="email" type="email" autocomplete="email" placeholder="nombre@ejemplo.com"></label>
               <label for="auth-phone">Teléfono<input id="auth-phone" name="phone" type="tel" autocomplete="tel"></label>
+              <label for="auth-birth">Fecha de nacimiento (opcional)<input id="auth-birth" name="date" type="date" max="${todayAsInputValue()}" autocomplete="bday"></label>
             ` : ''}
             <label for="auth-username">Usuario<input id="auth-username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Tu nombre de usuario" required maxlength="80"></label>
             <div class="password-field">

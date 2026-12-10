@@ -58,6 +58,10 @@ Al elegir centro y fecha, la interfaz consulta `POST /date/getByDay` con el camp
 
 ## Verificación manual
 
+**Campos utilizados.** En el registro, el navegador convierte la fecha de nacimiento opcional al formato `DD/MM/YYYY` de Flask. «Mi perfil» muestra usuario, nombre, apellidos, fecha de nacimiento, correo y teléfono de la sesión. El selector de centros incluye nombre, dirección y teléfono cuando están disponibles. Cada cita propia muestra centro, fecha y momento de creación. El resumen global solo cuenta reservas por centro. Flask filtra las canceladas antes de responder.
+
+Se comprobó en Chrome el registro con apellidos y fecha de nacimiento, el inicio de sesión y la lectura de ambos campos desde el perfil real. Se retiró la cuenta de prueba.
+
 En la comprobación de entrega con Flask y MongoDB locales se creó una cuenta de prueba (`201`), se inició sesión y se consultó su perfil (`200`). Con el JWT se creó un centro (`201`), se comprobó su presencia en el listado y se repitió el alta para verificar el conflicto por nombre duplicado (`409`).
 
 Ejemplo de cuerpo para reservar: `{"center":"Centro de prueba","date":"15/03/2031 10:00:00"}`. La reserva devolvió `201` y apareció en la consulta global, la personal y la diaria. Para la diaria se envió `{"day":"15/03/2031"}`. La cancelación con el mismo centro y fecha devolvió `200` y la agenda personal quedó vacía. Las peticiones con cuerpo usan `Content-Type: application/json`.

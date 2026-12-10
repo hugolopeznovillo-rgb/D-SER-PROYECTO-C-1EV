@@ -45,6 +45,11 @@
 .text-button:hover { text-decoration: underline; }
 .form-note { margin-top: 1rem; color: #63756e; font-size: .75rem; line-height: 1.6; }
 .dashboard { width: min(100%, 68rem); margin-inline: auto; }
+.patient-profile { margin-bottom: 1rem; padding: 1rem; background: white; border: 1px solid v.$color-border; border-radius: .75rem; }
+.patient-profile summary { cursor: pointer; font-weight: 650; }
+.patient-profile dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: 1rem; }
+.patient-profile dt { color: #52675c; font-size: .82rem; }
+.patient-profile dd { margin: 0; overflow-wrap: anywhere; }
 .agenda-nav { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 0 1.25rem; }
 .agenda-nav a { padding: .55rem .95rem; border: 1px solid #c6d6d1; border-radius: .5rem; background: white; color: #174e46; font-weight: 600; text-decoration: none; }
 .agenda-nav a:hover { background: #e6f1ed; }

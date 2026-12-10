@@ -119,6 +119,7 @@ app.addEventListener('submit', async (event) => {
 
     try {
       if (state.mode === 'register') {
+        if (values.date) values.date = values.date.split('-').reverse().join('/');
         await api.register(values);
         state.mode = 'login';
         renderAuth('Cuenta creada. Ya puedes iniciar sesión.', 'success');
@@ -148,7 +149,7 @@ app.addEventListener('submit', async (event) => {
       state.centers.push(center);
       const booking = app.querySelector('#booking-form');
       const select = booking.elements.center;
-      select.add(new Option(`${center.name} · ${center.address}`, center.name));
+      select.add(new Option([center.name, center.address, center.phone].filter(Boolean).join(' · '), center.name));
       select.disabled = false;
       select.value = center.name;
       booking.querySelector('.form-note:not([data-hours-status])')?.remove();

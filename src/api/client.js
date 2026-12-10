@@ -61,6 +61,8 @@ export const api = {
   getProfile: () => request('/profile'),
   getCenters: () => request('/centers'),
   getAppointments: () => request('/date/getByUser'),
+  getAppointmentsByDay: (day) => request('/date/getByDay', { method: 'POST', body: { day } }),
+  getAllAppointments: () => request('/dates'),
   createAppointment: (details) => request('/date/create', { method: 'POST', body: details }),
   cancelAppointment: (details) => request('/date/delete', { method: 'POST', body: details }),
 };

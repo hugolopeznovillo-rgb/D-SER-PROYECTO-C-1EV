@@ -45,6 +45,20 @@
 .text-button:hover { text-decoration: underline; }
 .form-note { margin-top: 1rem; color: #63756e; font-size: .75rem; line-height: 1.6; }
 .dashboard { width: min(100%, 68rem); margin-inline: auto; }
+.dashboard .dashboard-heading {
+  padding: clamp(1.25rem, 3vw, 2.4rem);
+  border-radius: 1.2rem;
+  background: #174e46;
+  color: white;
+}
+.dashboard .dashboard-heading .eyebrow,
+.dashboard .dashboard-heading > div > p:last-child { color: #daeee3; }
+.dashboard .app-panel { border-top: 4px solid #388476; }
+.dashboard .appointments-panel { border-top-color: #9ab684; }
+.center-summary { margin-top: 1.5rem; border-top: 1px solid v.$color-border; padding-top: 1rem; }
+.center-summary summary { color: v.$color-primary; font-weight: 650; cursor: pointer; }
+.center-summary p { margin-block: .6rem; color: #52675c; font-size: .85rem; }
+.center-summary [data-center-totals] > div { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem .8rem; background: #f3f7f1; margin-top: .3rem; border-radius: .4rem; }
 .dashboard-heading { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem; }
 .dashboard-heading .eyebrow { margin-bottom: .55rem; }
 .dashboard-actions { display: flex; align-items: center; gap: .8rem; }

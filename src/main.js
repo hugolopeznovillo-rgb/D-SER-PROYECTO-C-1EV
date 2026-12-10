@@ -68,7 +68,7 @@ function renderDashboard(message = '', messageType = 'success') {
         <div>
           <p class="eyebrow">TU ESPACIO PERSONAL</p>
           <h1 id="dashboard-title">Hola${state.profile.name ? `, ${escapeHtml(state.profile.name)}` : `, ${escapeHtml(state.profile.username)}`}</h1>
-          <p>Sesión iniciada como <strong>${escapeHtml(state.profile.username)}</strong></p>
+          <p>Consulta tu agenda o elige un centro para reservar.</p>
         </div>
         <div class="dashboard-actions">
           <span class="api-indicator ${state.apiConnected ? 'is-online' : 'is-offline'}">
@@ -94,31 +94,89 @@ function renderDashboard(message = '', messageType = 'success') {
             <div class="form-grid">
               <label>Fecha<input name="day" type="date" min="${todayAsInputValue()}" required></label>
               <label>Hora
-                <select name="hour" required>
-                  <option value="">Selecciona una hora</option>
-                  ${Array.from({ length: 10 }, (_, index) => {
-                    const hour = String(index + 8).padStart(2, '0');
-                    return `<option value="${hour}">${hour}:00</option>`;
-                  }).join('')}
+                <select name="hour" required disabled>
+                  <option value="">Elige centro y fecha</option>
                 </select>
               </label>
             </div>
-            <button class="button button--primary" type="submit" ${state.centers.length ? '' : 'disabled'}>Reservar cita</button>
+            <p class="form-note" data-hours-status role="status"></p>
+            <button class="text-button" type="button" data-retry-hours hidden>Volver a consultar horas</button>
+            <button class="button button--primary" type="submit" disabled>Reservar cita</button>
             ${state.centers.length ? '' : '<p class="form-note">La API no ha devuelto centros disponibles.</p>'}
           </form>
         </section>
         <section class="app-panel appointments-panel" aria-labelledby="appointments-title">
           <div class="panel-intro">
             <p class="eyebrow">AGENDA</p>
-            <h2 id="appointments-title">Tus próximas citas</h2>
+            <h2 id="appointments-title">Mis citas</h2>
             <p>${state.appointments.length} ${state.appointments.length === 1 ? 'cita reservada' : 'citas reservadas'}</p>
           </div>
           <ul class="appointment-list">${appointments}</ul>
+          <details class="center-summary">
+            <summary>Ver actividad por centro</summary>
+            <p>Reservas registradas en cada centro, incluidas las de fechas anteriores.</p>
+            <div data-center-totals role="status"></div>
+          </details>
         </section>
       </div>
     </section>
   `;
 }
+
+async function updateHours(form) {
+  const { center, day, hour } = form.elements;
+  const selectedCenter = center.value;
+  const selectedDay = day.value;
+  const status = form.querySelector('[data-hours-status]');
+  const retry = form.querySelector('[data-retry-hours]');
+  const submit = form.querySelector('[type=submit]');
+  const requestId = form.dataset.hoursRequest = String(Number(form.dataset.hoursRequest || 0) + 1);
+  retry.hidden = true;
+  hour.disabled = submit.disabled = true;
+  hour.replaceChildren(new Option('Elige centro y fecha', ''));
+  status.textContent = '';
+  if (!selectedCenter || !selectedDay || !day.validity.valid) return;
+  status.textContent = 'Consultando horas libres…';
+  try {
+    const appointments = await api.getAppointmentsByDay(selectedDay.split('-').reverse().join('/'));
+    if (form.dataset.hoursRequest !== requestId) return;
+    const occupied = new Set(appointments.filter(item => item.center === selectedCenter)
+      .map(item => Number(item.date.split(' ')[1].split(':')[0])));
+    hour.replaceChildren(new Option('Selecciona una hora', ''));
+    for (let h = 8; h <= 17; h++) {
+      const value = String(h).padStart(2, '0');
+      if (!occupied.has(h) && new Date(`${selectedDay}T${value}:00`) > new Date()) {
+        hour.add(new Option(`${value}:00`, value));
+      }
+    }
+    const count = hour.options.length - 1;
+    hour.disabled = submit.disabled = !count;
+    status.textContent = count ? `Horas disponibles: ${count}.` : 'Sin horas libres. Elige otra fecha o centro.';
+  } catch (error) {
+    if (form.dataset.hoursRequest !== requestId) return;
+    status.textContent = error.message;
+    retry.hidden = false;
+  }
+}
+
+app.addEventListener('change', ({ target }) => {
+  if (target.matches('#booking-form [name=center], #booking-form [name=day]')) updateHours(target.form);
+});
+
+app.addEventListener('toggle', async ({ target }) => {
+  if (!target.matches('.center-summary') || !target.open) return;
+  const output = target.querySelector('[data-center-totals]');
+  output.textContent = 'Consultando reservas…';
+  try {
+    const appointments = await api.getAllAppointments();
+    const totals = new Map(state.centers.map(center => [center.name, 0]));
+    for (const { center } of appointments) totals.set(center, (totals.get(center) || 0) + 1);
+    output.innerHTML = Array.from(totals, ([name, count]) =>
+      `<div><span>${escapeHtml(name)}</span><strong>${count}</strong></div>`).join('') || 'Sin centros registrados.';
+  } catch (error) {
+    output.textContent = error.message;
+  }
+}, true);
 
 async function loadDashboard(message = '', messageType = 'success') {
   const [profile, centers, appointments] = await Promise.all([
@@ -233,6 +291,10 @@ app.addEventListener('click', async (event) => {
   if (!button) return;
 
   if (button.disabled) return;
+  if (button.hasAttribute('data-retry-hours')) {
+    await updateHours(button.form);
+    return;
+  }
 
   if (button.hasAttribute('data-toggle-password')) {
     const input = app.querySelector('#auth-password');

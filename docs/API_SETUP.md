@@ -51,7 +51,7 @@ La interfaz permite registrarse e iniciar sesión, consultar perfil y centros, r
 | Reservar cita | `POST /date/create` | JWT |
 | Cancelar cita propia | `POST /date/delete` | JWT |
 
-El backend también expone `POST /date/getByDay` y `GET /dates`, disponibles en Swagger pero no necesarios para los flujos actuales de la interfaz.
+Al elegir centro y fecha, la interfaz consulta `POST /date/getByDay` con el campo `day` en formato `DD/MM/YYYY`. El selector ofrece las horas futuras de 08:00 a 17:00 que siguen libres en ese centro. Al desplegar «Ver actividad por centro», se consulta `GET /dates` y se muestra el número de reservas por centro.
 
 ## Verificación manual
 

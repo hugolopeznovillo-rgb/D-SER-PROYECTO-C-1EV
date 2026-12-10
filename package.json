@@ -15,5 +15,10 @@
   "devDependencies": {
     "sass": "^1.108.2",
     "vite": "^8.4.0"
+  },
+  "dependencies": {
+    "dayjs": "^1.11.23",
+    "lucide": "^1.89.0",
+    "sweetalert2": "^11.26.26"
   }
 }

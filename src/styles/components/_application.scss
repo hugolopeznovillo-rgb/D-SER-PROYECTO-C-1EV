@@ -45,6 +45,7 @@
 .text-button:hover { text-decoration: underline; }
 .form-note { margin-top: 1rem; color: #63756e; font-size: .75rem; line-height: 1.6; }
 .dashboard { width: min(100%, 68rem); margin-inline: auto; }
+.dashboard .lucide { vertical-align: middle; margin-inline-end: .25rem; }
 .dashboard .dashboard-heading {
   padding: clamp(1.25rem, 3vw, 2.4rem);
   border-radius: 1.2rem;

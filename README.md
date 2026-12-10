@@ -52,6 +52,8 @@ Consultar [la configuración y verificación de la API](docs/API_SETUP.md).
 
 ## Organización del código
 
+La agenda se renderiza en `src/components/DashboardView.js`. La consulta de horas libres y los estados de su selector están en `src/components/bookingHours.js`. Day.js da formato en español a las fechas, SweetAlert2 confirma las cancelaciones y Lucide identifica las acciones junto a sus etiquetas.
+
 `index.html` contiene la estructura semántica y referencia el favicon `public/logo.svg`. La aplicación utiliza JavaScript modular.
 
 `src/components/AuthView.js` construye la vista de acceso y registro; `src/utils/escapeHtml.js` escapa el contenido dinámico. `src/main.js` gestiona los eventos y conecta el cliente de `src/api/client.js` con los flujos de autenticación, perfil, centros y citas. `src/styles/main.scss` reúne los estilos: `_variables.scss` define los valores compartidos, `_base.scss` las reglas generales, `_layout.scss` la distribución y `components/_application.scss` los formularios y la agenda. `components/_auth.scss` contiene el diseño adaptable de acceso y registro.

@@ -41,8 +41,13 @@ export function dashboardView(state, message, messageType) {
         </div>
       </div>
       ${alertMarkup(message, messageType)}
+      <nav class="agenda-nav" aria-label="Secciones de la agenda">
+        <a href="#reservar">Reservar cita</a>
+        <a href="#mis-citas">Mis citas</a>
+        <a href="#centros">Centros médicos</a>
+      </nav>
       <div class="dashboard-grid">
-        <section class="app-panel" aria-labelledby="booking-title">
+        <section id="reservar" class="app-panel" aria-labelledby="booking-title">
           <div class="panel-intro">
             <p class="eyebrow">RESERVA</p>
             <h2 id="booking-title">Pide una cita</h2>
@@ -68,13 +73,16 @@ export function dashboardView(state, message, messageType) {
             ${state.centers.length ? '' : '<p class="form-note">La API no ha devuelto centros disponibles.</p>'}
           </form>
         </section>
-        <section class="app-panel appointments-panel" aria-labelledby="appointments-title">
+        <section id="mis-citas" class="app-panel appointments-panel" aria-labelledby="appointments-title">
           <div class="panel-intro">
             <p class="eyebrow">AGENDA</p>
             <h2 id="appointments-title">Mis citas</h2>
             <p>${state.appointments.length} ${state.appointments.length === 1 ? 'cita reservada' : 'citas reservadas'}</p>
           </div>
           <ul class="appointment-list">${appointments}</ul>
+        </section>
+        <section id="centros" class="app-panel centers-panel" aria-labelledby="centers-title">
+          <div class="panel-intro"><h2 id="centers-title">Centros médicos</h2></div>
           <details class="center-summary">
             <summary>Ver actividad por centro</summary>
             <p>Reservas registradas en cada centro, incluidas las de fechas anteriores.</p>

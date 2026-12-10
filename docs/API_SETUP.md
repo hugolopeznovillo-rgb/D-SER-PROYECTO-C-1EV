@@ -49,12 +49,20 @@ La interfaz permite registrarse e iniciar sesión, consultar perfil y centros, r
 | Consultar centros | `GET /centers` | JWT |
 | Crear un centro con nombre y dirección obligatorios y teléfono opcional | `POST /centers` | JWT |
 | Consultar citas propias | `GET /date/getByUser` | JWT |
+| Disponibilidad por fecha | `POST /date/getByDay` | JWT |
+| Actividad de los centros | `GET /dates` | JWT |
 | Reservar cita | `POST /date/create` | JWT |
 | Cancelar cita propia | `POST /date/delete` | JWT |
 
 Al elegir centro y fecha, la interfaz consulta `POST /date/getByDay` con el campo `day` en formato `DD/MM/YYYY`. El selector ofrece las horas futuras de 08:00 a 17:00 que siguen libres en ese centro. Al desplegar «Ver actividad por centro», se consulta `GET /dates` y se muestra el número de reservas por centro.
 
 ## Verificación manual
+
+En la comprobación de entrega con Flask y MongoDB locales se creó una cuenta de prueba (`201`), se inició sesión y se consultó su perfil (`200`). Con el JWT se creó un centro (`201`), se comprobó su presencia en el listado y se repitió el alta para verificar el conflicto por nombre duplicado (`409`).
+
+Ejemplo de cuerpo para reservar: `{"center":"Centro de prueba","date":"15/03/2031 10:00:00"}`. La reserva devolvió `201` y apareció en la consulta global, la personal y la diaria. Para la diaria se envió `{"day":"15/03/2031"}`. La cancelación con el mismo centro y fecha devolvió `200` y la agenda personal quedó vacía. Las peticiones con cuerpo usan `Content-Type: application/json`.
+
+La compilación también se sirvió bajo `/entrega/` y se probó en Chrome con inicio de sesión real, navegación por las tres secciones, recarga y cierre de sesión. Para repetir las comprobaciones:
 
 1. Confirma que `docker compose ... ps` muestre MongoDB y API como `healthy` y Nginx como `running`.
 2. Abre `http://localhost:5001/apidocs/` y la URL de Vite.

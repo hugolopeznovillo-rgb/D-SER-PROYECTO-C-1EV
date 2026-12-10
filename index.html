@@ -9,18 +9,19 @@
     <title>Gestión de citas | D-SER</title>
   </head>
   <body>
+    <a class="skip-link" href="#app">Saltar al contenido</a>
     <header class="page-header">
-      <a class="brand" href="%BASE_URL%" aria-label="D-SER, inicio">
+      <a class="brand" href="./" aria-label="D-SER, inicio">
         <img src="%BASE_URL%logo.svg" width="52" height="52" alt="" />
-        <span class="brand-copy"><strong>D-SER.</strong><span>Salud a tu tiempo</span></span>
+        <span class="brand-copy"><strong>D-SER.</strong><span>Portal de pacientes</span></span>
       </a>
-      <span class="header-caption">Tu agenda, en un solo lugar</span>
+      <span class="header-caption">Gestión de citas médicas</span>
     </header>
-    <main id="app" class="page-content">
-      <p id="app-status" role="status">Conectando con la API…</p>
+    <main tabindex="-1" id="app" class="page-content">
+      <p id="app-status" role="status">Cargando el portal…</p>
     </main>
-    <footer class="page-footer"><span>D-SER · Gestión de citas médicas</span><span>Hecho para cuidar tu tiempo.</span></footer>
+    <footer class="page-footer"><span>D-SER · Gestión de citas médicas</span></footer>
     <noscript>Activa JavaScript para ejecutar la aplicación.</noscript>
-    <script type="module" src="/src/main.js"></script>
+    <script type="module" src="./src/main.js"></script>
   </body>
 </html>

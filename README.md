@@ -11,7 +11,9 @@ Requisitos: Docker Desktop con Compose, Node.js 22.12 o superior y NPM.
 Desde la raíz del proyecto, en PowerShell:
 
 ```powershell
-docker compose -f backend/api-citas-flask/docker-compose.yml up --build -d
+# Solo la primera vez, si falta backend/api-citas-flask:
+# git clone https://github.com/andriufit/api-citas-flask.git backend/api-citas-flask
+docker compose -f backend/api-citas-flask/docker-compose.yml up --build -d --wait
 Copy-Item .env.example .env
 npm ci
 npm run dev
@@ -52,6 +54,8 @@ Consultar [la configuración y verificación de la API](docs/API_SETUP.md).
 
 ## Organización del código
 
+Para seguir una reserva, empieza en `index.html`, abre `src/main.js` y busca el envío de `booking-form`. Desde allí, `api.createAppointment` en `src/api/client.js` envía la petición a Flask. La respuesta actualiza la agenda.
+
 La agenda se renderiza en `src/components/DashboardView.js`. La consulta de horas libres y los estados de su selector están en `src/components/bookingHours.js`. Day.js da formato en español a las fechas, SweetAlert2 confirma las cancelaciones y Lucide identifica las acciones junto a sus etiquetas.
 
 `index.html` contiene la estructura semántica y referencia el favicon `public/logo.svg`. La aplicación utiliza JavaScript modular.
@@ -62,8 +66,5 @@ La agenda se renderiza en `src/components/DashboardView.js`. La consulta de hora
 
 `vite.config.js` mantiene legible la compilación, genera `assets/app.js` y `assets/estilos.css` y desactiva el polyfill de precarga de módulos.
 
-## Primer commit y GitHub
-
-Primer commit: `chore: initialize project structure with vite and sass`.
 
 Repositorio: [hugolopeznovillo-rgb/D-SER-PROYECTO-C-1EV](https://github.com/hugolopeznovillo-rgb/D-SER-PROYECTO-C-1EV), conectado como `origin` en la rama `main`. Versionar el código fuente y `package-lock.json`; las dependencias, la compilación y los archivos `.env` locales están excluidos mediante `.gitignore`.

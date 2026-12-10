@@ -45,6 +45,15 @@
 .text-button:hover { text-decoration: underline; }
 .form-note { margin-top: 1rem; color: #63756e; font-size: .75rem; line-height: 1.6; }
 .dashboard { width: min(100%, 68rem); margin-inline: auto; }
+.agenda-nav { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 0 1.25rem; }
+.agenda-nav a { padding: .55rem .95rem; border: 1px solid #c6d6d1; border-radius: .5rem; background: white; color: #174e46; font-weight: 600; text-decoration: none; }
+.agenda-nav a:hover { background: #e6f1ed; }
+.dashboard section[id] { scroll-margin-block-start: 1rem; }
+.dashboard section:target { outline: 2px solid #387867; outline-offset: 3px; }
+.centers-panel { grid-column: 1 / -1; }
+.centers-panel form { max-width: 36rem; margin-block-start: 1rem; }
+.skip-link { position: absolute; left: 1rem; top: -5rem; padding: .7rem; background: white; z-index: 3; }
+.skip-link:focus { top: .5rem; }
 .dashboard .lucide { vertical-align: middle; margin-inline-end: .25rem; }
 .dashboard .dashboard-heading {
   padding: clamp(1.25rem, 3vw, 2.4rem);

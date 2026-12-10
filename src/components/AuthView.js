@@ -6,21 +6,21 @@ export function authView({ mode, message = '', messageType = 'error' }) {
   return `
     <section class="auth-layout" aria-labelledby="auth-title">
       <aside class="auth-story" aria-labelledby="story-title">
-        <p class="auth-kicker">UN MOMENTO PARA TI</p>
-        <h2 id="story-title">Tu salud merece<br>su propio espacio.</h2>
-        <p>Menos esperas. Más tranquilidad. Organiza tus citas y sigue con lo que de verdad importa.</p>
+        <p class="auth-kicker">D-SER · SERVICIOS AL PACIENTE</p>
+        <h2 id="story-title">Portal de citas médicas</h2>
+        <p>Consulta las horas disponibles por centro, reserva una visita y revisa tus citas desde tu cuenta.</p>
         <div class="auth-art" aria-hidden="true">
           <div class="auth-orbit"></div>
-          <div class="auth-calendar"><span>TU PRÓXIMO PASO</span><strong>Cuídate.</strong><div>✦ &nbsp; A tu ritmo, a tu tiempo</div></div>
-          <span class="auth-art-badge">Todo empieza por ti</span>
+          <div class="auth-calendar"><span>AGENDA MÉDICA</span><strong>Consultas</strong><div>Reserva · Consulta · Cancelación</div></div>
+          <span class="auth-art-badge">Centros médicos</span>
         </div>
-        <p class="auth-story-note">Tu agenda médica, siempre a mano.</p>
+        <p class="auth-story-note">Acceso con cuenta de paciente.</p>
       </aside>
       <div class="auth-panel app-panel">
         <div class="auth-heading">
           <p class="eyebrow">TU ESPACIO PERSONAL</p>
-          <h1 id="auth-title">${isRegister ? 'Empieza a cuidarte' : 'Qué bien verte de nuevo'}</h1>
-          <p>${isRegister ? 'Crea tu cuenta para organizar tus próximas citas.' : 'Entra en tu cuenta. Nosotros te ayudamos con tu agenda.'}</p>
+          <h1 id="auth-title">${isRegister ? 'Crear cuenta' : 'Iniciar sesión'}</h1>
+          <p>${isRegister ? 'Crea tu cuenta para organizar tus próximas citas.' : 'Introduce tu usuario y contraseña para acceder a tu agenda.'}</p>
         </div>
         <div id="auth-feedback" tabindex="-1" role="${messageType === 'error' ? 'alert' : 'status'}" ${message ? '' : 'hidden'} class="app-alert app-alert--${messageType}">${escapeHtml(message)}</div>
         <form id="auth-form" class="app-form">
@@ -48,7 +48,7 @@ export function authView({ mode, message = '', messageType = 'error' }) {
         <p class="auth-switch">${isRegister ? '¿Ya tienes una cuenta?' : '¿Es tu primera visita?'}
           <button class="text-button" type="button" data-mode="${isRegister ? 'login' : 'register'}">${isRegister ? 'Inicia sesión' : 'Crea una cuenta'}</button>
         </p>
-        <p class="auth-footnote">Un lugar para gestionar tus citas con calma.</p>
+        <p class="auth-footnote">Cierra la sesión al terminar si utilizas un equipo compartido.</p>
       </div>
     </section>
   `;

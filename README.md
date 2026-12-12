@@ -1,8 +1,8 @@
 # D-SER · Gestión de citas médicas
 
-Aplicación de gestión de citas médicas, conectada a la [API de citas en Flask](https://github.com/andriufit/api-citas-flask), MongoDB y Nginx mediante Docker Compose.
+Aplicación de gestión de citas médicas con React y Vite, conectada a la [API de citas en Flask](https://github.com/andriufit/api-citas-flask), MongoDB y Nginx mediante Docker Compose.
 
-Incluye registro e inicio de sesión, consulta del perfil y centros, reserva y cancelación de citas propias.
+Incluye registro e inicio de sesión, consulta del perfil y centros, reserva y cancelación de citas propias. La interfaz está construida con componentes React y estilos SCSS.
 
 ## Arranque local completo
 
@@ -45,10 +45,10 @@ docs/                 Documentación técnica API_SETUP.md
 public/               Recursos estáticos: favicon de la pestaña
 src/
   api/                Cliente HTTP y endpoints de la API
-  components/         Vistas de la interfaz, incluido el acceso
+  components/         Componentes React de acceso, perfil y agenda
   utils/              Utilidades compartidas
   styles/             Variables, base, distribución y estilos de componentes
-  main.js             Interfaz, autenticación y flujos de citas
+  main.jsx            Punto de entrada de React y flujos de autenticación
 .env.example          Plantilla pública de configuración
 index.html            Estructura HTML inicial
 package.json          Scripts y dependencias
@@ -59,13 +59,13 @@ Consultar [la configuración y verificación de la API](docs/API_SETUP.md).
 
 ## Organización del código
 
-Para seguir una reserva, empieza en `index.html`, abre `src/main.js` y busca el envío de `booking-form`. Desde allí, `api.createAppointment` en `src/api/client.js` envía la petición a Flask. La respuesta actualiza la agenda.
+Para seguir una reserva, empieza en `index.html`, abre `src/main.jsx` y busca `handleBookAppointment`. `BookingForm` en `src/components/DashboardView.jsx` recoge el centro, la fecha y la hora; `api.createAppointment` en `src/api/client.js` envía la petición a Flask. La respuesta actualiza la agenda.
 
-La agenda se renderiza en `src/components/DashboardView.js`. La consulta de horas libres y los estados de su selector están en `src/components/bookingHours.js`. Day.js da formato en español a las fechas, SweetAlert2 confirma las cancelaciones y Lucide identifica las acciones junto a sus etiquetas.
+La interfaz se compone de `AuthView`, `DashboardView` y `PatientProfile`, componentes React en `src/components/`. El formulario de reservas consulta las horas disponibles al cambiar el centro o la fecha. Day.js da formato en español a las fechas, SweetAlert2 confirma las cancelaciones y Lucide React proporciona los iconos de las acciones.
 
-`index.html` contiene la estructura semántica y referencia el favicon `public/logo.svg`. La aplicación utiliza JavaScript modular.
+`index.html` contiene la estructura semántica y referencia el favicon `public/logo.svg`. React gestiona el estado de la interfaz y Vite compila los módulos JSX y SCSS.
 
-`src/components/AuthView.js` construye la vista de acceso y registro; `src/utils/escapeHtml.js` escapa el contenido dinámico. `src/main.js` gestiona los eventos y conecta el cliente de `src/api/client.js` con los flujos de autenticación, perfil, centros y citas. `src/styles/main.scss` reúne los estilos: `_variables.scss` define los valores compartidos, `_base.scss` las reglas generales, `_layout.scss` la distribución y `components/_application.scss` los formularios y la agenda. `components/_auth.scss` contiene el diseño adaptable de acceso y registro.
+`src/components/AuthView.jsx` construye la vista de acceso y registro. `src/main.jsx` conecta el cliente de `src/api/client.js` con los flujos de autenticación, perfil, centros y citas. `src/styles/main.scss` reúne los estilos: `_variables.scss` define los valores compartidos, `_base.scss` las reglas generales, `_layout.scss` la distribución y `components/_application.scss` los formularios y la agenda. `components/_auth.scss` contiene el diseño adaptable de acceso y registro.
 
 `.editorconfig` fija UTF-8, dos espacios y finales de línea LF para mantener un formato uniforme. `package-lock.json` lo genera NPM y se versiona para reproducir las dependencias.
 

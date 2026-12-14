@@ -32,8 +32,6 @@ docker compose -f backend/api-citas-flask/docker-compose.yml down
 
 Swagger: `http://localhost:5001/apidocs/`. El proyecto incluye los centros de ejemplo y el usuario local `admin` / `admin123`; cambia esas credenciales antes de cualquier despliegue no local.
 
-`npm start`, en la raíz, automatiza estos pasos: `scripts/levantar-api.mjs` comprueba Docker, descarga la API si falta y espera a que los contenedores estén listos. `npm run api:logs` y `npm run api:stop` muestran los registros y detienen los servicios.
-
 ## Integración disponible
 
 El cliente de `src/api/client.js` envía el token JWT en `Authorization: Bearer ...` a las rutas protegidas. La sesión se conserva en `sessionStorage`. El formulario de acceso se muestra sin esperar al backend; si existe una sesión, se intenta recuperar el perfil y la agenda. Las peticiones tienen un tiempo máximo de espera de 15 segundos para recibir respuesta.

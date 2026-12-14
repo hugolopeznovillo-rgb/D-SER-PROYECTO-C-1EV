@@ -5,14 +5,11 @@
   "description": "Proyecto académico de gestión de citas médicas con React, Vite y una API Flask.",
   "type": "module",
   "scripts": {
-    "start": "npm run api && npm run dev",
+    "start": "npm run dev",
     "predev": "npm install --no-audit --no-fund --prefer-offline",
     "dev": "vite --open",
     "build": "vite build",
-    "preview": "vite preview",
-    "api": "node scripts/levantar-api.mjs",
-    "api:logs": "docker compose -f backend/api-citas-flask/docker-compose.yml logs --tail 100",
-    "api:stop": "docker compose -f backend/api-citas-flask/docker-compose.yml stop"
+    "preview": "vite preview"
   },
   "engines": {
     "node": ">=22.12.0"

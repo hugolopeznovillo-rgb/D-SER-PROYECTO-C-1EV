@@ -8,27 +8,27 @@ Incluye registro e inicio de sesión, consulta del perfil y centros, reserva y c
 
 Requisitos: Docker Desktop abierto, Node.js 22.12 o superior y Git.
 
-Desde la raíz del proyecto:
+Desde la raíz del proyecto, levanta primero la API:
 
 ```powershell
-npm start
+docker compose -f backend/api-citas-flask/docker-compose.yml up -d
 ```
 
-Este comando hace, en orden:
+Y después el frontend:
 
-1. Comprueba que Docker responde, descarga la API en `backend/api-citas-flask` si todavía no está y levanta MongoDB, Flask y Nginx (`scripts/levantar-api.mjs`).
-2. Instala las dependencias de NPM que falten (`predev`).
-3. Arranca Vite y abre el navegador, normalmente en `http://localhost:5173`.
+```powershell
+npm run dev
+```
+
+`npm run dev` (o `npm start`) instala las dependencias que falten, arranca Vite y abre el navegador, normalmente en `http://localhost:5173`.
 
 La API y Swagger quedan en `http://localhost:5001`. El usuario local de demostración es `admin` / `admin123`; también puedes crear una cuenta desde la interfaz.
 
-| Comando | Para qué sirve |
-|---|---|
-| `npm start` | Levanta la API y el frontend |
-| `npm run dev` | Solo el frontend, si la API ya está en marcha |
-| `npm run api` | Solo la API |
-| `npm run api:logs` | Últimos registros de los contenedores |
-| `npm run api:stop` | Detiene los contenedores sin borrar los datos |
+Si todavía no tienes la API, consulta [cómo descargarla](docs/API_SETUP.md). Para detenerla sin borrar los datos:
+
+```powershell
+docker compose -f backend/api-citas-flask/docker-compose.yml down
+```
 
 El archivo `.env` es opcional: solo hace falta copiar `.env.example` si la API no está en `http://localhost:5001`.
 
@@ -39,8 +39,7 @@ El archivo `.env` es opcional: solo hace falta copiar `.env.example` si la API n
 | `Failed to resolve import "react-dom/client"` | Faltan dependencias. Ejecuta `npm install` y vuelve a arrancar. |
 | `Invalid hook call` o página en blanco | Vite mezcla dos copias de React. Detén Vite y arranca con `npm run dev -- --force` para rehacer su caché. |
 | `Found another Vite dev process` | El frontend ya está abierto en otra terminal. Usa esa URL o ciérralo con `Ctrl + C`. |
-| `Docker no responde` | Abre Docker Desktop, espera a que arranque y repite el comando. |
-| `No pudimos conectar con el servidor` | La API está parada. Ejecuta `npm run api`. |
+| `No pudimos conectar con el servidor` | La API está parada. Abre Docker Desktop y levántala con el comando de arriba. |
 
 ## Compilación
 
@@ -64,7 +63,6 @@ src/
   styles/             Variables, base, distribución y estilos de componentes
   App.jsx             Estado de la sesión y acciones que llaman a la API
   main.jsx            Punto de entrada: carga los estilos y monta React
-scripts/              Arranque de la API con Docker Compose
 .env.example          Plantilla pública de configuración
 index.html            Estructura HTML inicial
 package.json          Scripts y dependencias

@@ -1,12 +1,12 @@
 @use 'variables' as v;
 
-.page-header, .page-content, .page-footer { padding-inline: clamp(1rem, 4vw, 4rem); }
+.page-header, .page-content, .page-footer { padding-inline: clamp(1rem, 2vw, 2rem); }
 .page-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  padding-block: .9rem;
+  padding-block: .6rem;
   border-bottom: 1px solid v.$color-border;
   background: v.$color-surface;
 }
@@ -14,8 +14,8 @@
 .brand-copy { display: flex; flex-direction: column; }
 .brand-copy strong { font-size: 1.2rem; letter-spacing: -.02em; line-height: 1.2; }
 .brand-copy > span, .header-caption { color: v.$color-muted; font-size: .85rem; }
-.page-content { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: clamp(1.25rem, 3vw, 2.5rem); }
-.page-footer { padding-block: 1rem; color: v.$color-muted; font-size: .85rem; border-top: 1px solid v.$color-border; }
+.page-content { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: 1rem; }
+.page-footer { padding-block: .5rem; color: v.$color-muted; font-size: .85rem; border-top: 1px solid v.$color-border; }
 .skip-link { position: absolute; left: 1rem; top: -5rem; padding: .7rem; background: white; z-index: 3; }
 .skip-link:focus { top: .5rem; }
 

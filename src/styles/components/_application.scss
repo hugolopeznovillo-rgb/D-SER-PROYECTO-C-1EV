@@ -1,11 +1,11 @@
 @use '../variables' as v;
 
 // Elementos comunes
-.app-panel { padding: clamp(1.25rem, 3vw, 1.9rem); background: v.$color-surface; border: 1px solid v.$color-border; border-radius: 1rem; }
-.panel-intro { margin-bottom: 1.3rem; }
+.app-panel { padding: 1.25rem; background: v.$color-surface; border: 1px solid v.$color-border; border-radius: 1rem; }
+.panel-intro { margin-bottom: 1rem; }
 .panel-intro h2 { font-size: 1.45rem; letter-spacing: -.02em; }
-.panel-intro p { margin-top: .35rem; color: v.$color-muted; }
-.app-alert { margin-block: 1rem; padding: .8rem 1rem; border: 1px solid; border-radius: v.$radius; }
+.panel-intro p { margin-top: .2rem; color: v.$color-muted; }
+.app-alert { margin-block: 1rem; padding: .6rem 1rem; border: 1px solid; border-radius: v.$radius; }
 .app-alert--error { color: #8f2a20; background: #fdefec; border-color: #f2cbc4; }
 .app-alert--success { color: #1c5c3c; background: #e8f6ee; border-color: #bfe3cd; }
 
@@ -38,7 +38,7 @@
 .text-button:hover { text-decoration: underline; }
 
 // Selector de horas: cada opción es un radio con aspecto de botón
-.app-form .hour-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.6rem, 1fr)); gap: .5rem; }
+.app-form .hour-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.1rem, 1fr)); gap: .5rem; }
 .hour-picker legend { margin-bottom: .4rem; padding: 0; }
 .hour-picker label { position: relative; }
 .app-form .hour-picker input { position: absolute; inset: 0; min-height: 0; height: 100%; opacity: 0; cursor: pointer; }
@@ -47,28 +47,49 @@
 .hour-picker input:checked + span { color: #fff; background: v.$color-primary; border-color: v.$color-primary; }
 .hour-picker input:focus-visible + span { outline: 3px solid v.$color-accent; outline-offset: 2px; }
 
+// Reserva: centro y calendario a la izquierda, horas a la derecha
+.app-form .booking-fields { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1rem 1.25rem; }
+.booking-fields > label { grid-column: 1 / -1; }
+.booking-hours { display: grid; align-content: start; gap: .9rem; }
+.calendar { padding: .75rem; border: 1px solid v.$color-border; border-radius: v.$radius; }
+.calendar-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: .4rem; }
+.calendar-header strong::first-letter { text-transform: uppercase; }
+.calendar-header strong { display: block; }
+.calendar button { border: 0; border-radius: .55rem; background: none; color: v.$color-text; font: inherit; cursor: pointer; }
+.calendar button:hover:not(:disabled) { background: v.$color-primary-soft; }
+.calendar button:disabled { color: #a3b2be; cursor: not-allowed; }
+.calendar-header button { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; }
+.calendar .lucide { margin: 0; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .15rem; text-align: center; font-variant-numeric: tabular-nums; }
+.calendar-grid > span { color: v.$color-muted; font-size: .85rem; font-weight: 600; }
+.calendar .calendar-day { position: relative; height: 2.5rem; }
+.calendar .is-outside:not(:disabled) { color: v.$color-muted; }
+.calendar .is-today { font-weight: 700; box-shadow: inset 0 0 0 1px v.$color-primary; }
+.calendar .is-marked::after { content: ''; position: absolute; left: 50%; bottom: .25rem; width: 6px; height: 6px; border-radius: 50%; background: #e08a00; transform: translateX(-50%); }
+.calendar .calendar-day[aria-pressed='true'] { color: #fff; background: v.$color-primary; }
+.calendar .calendar-day[aria-pressed='true']::after { background: v.$color-accent; }
+
 // Cabecera del panel y próxima cita
-.dashboard { width: min(100%, 70rem); margin-inline: auto; }
+.dashboard { width: 100%; max-width: 120rem; margin: 0 auto auto; }
 .dashboard .lucide { vertical-align: -.18em; margin-inline-end: .3rem; }
-.dashboard-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; margin-bottom: 1rem; padding: clamp(1.4rem, 3.5vw, 2.4rem); border-radius: 1.25rem; color: #fff; background: v.$color-deep; }
-.dashboard-heading h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -.025em; overflow-wrap: anywhere; }
+.dashboard-heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem 2.5rem; margin-bottom: 1rem; padding: .9rem 1.5rem; border-radius: 1rem; color: #fff; background: v.$color-deep; }
+.dashboard-heading h1 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); letter-spacing: -.025em; overflow-wrap: anywhere; }
 .dashboard-actions { display: flex; align-items: center; gap: 1rem; }
 .api-indicator { display: inline-flex; align-items: center; gap: .5rem; color: #cfe0ed; font-size: .9rem; white-space: nowrap; }
 .api-indicator > span { width: 9px; height: 9px; border-radius: 50%; background: #5fd699; }
 .api-indicator.is-offline > span { background: #ff8a75; }
-.next-appointment { display: flex; align-items: center; gap: 1.1rem; margin-top: 1.4rem; }
+.next-appointment { display: flex; align-items: center; gap: .9rem; margin-right: auto; }
 .next-appointment p { color: #cfe0ed; }
 .next-appointment a { color: v.$color-accent; font-weight: 650; }
-.next-time { display: block; font-size: 1.35rem; line-height: 1.3; }
+.next-time { display: block; font-size: 1.15rem; line-height: 1.3; }
 .next-time::first-letter { text-transform: uppercase; }
 .date-tile { flex: none; display: grid; place-content: center; width: 3.6rem; height: 3.8rem; border-radius: v.$radius; background: v.$color-primary-soft; color: v.$color-deep; text-align: center; line-height: 1.1; }
 .date-tile strong { font-size: 1.5rem; }
 .date-tile span { font-size: .85rem; }
-.next-appointment .date-tile { width: 4.6rem; height: 4.8rem; background: v.$color-accent; }
-.next-appointment .date-tile strong { font-size: 2rem; }
+.next-appointment .date-tile { background: v.$color-accent; }
 
 // Perfil y navegación
-.patient-profile { margin-bottom: 1rem; padding: .9rem 1.2rem; background: v.$color-surface; border: 1px solid v.$color-border; border-radius: v.$radius; }
+.patient-profile { padding: .9rem 1.2rem; background: v.$color-surface; border: 1px solid v.$color-border; border-radius: v.$radius; }
 .patient-profile summary, .center-summary summary { color: v.$color-primary-dark; font-weight: 650; cursor: pointer; }
 .patient-profile dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: 1rem; }
 .patient-profile dt { color: v.$color-muted; font-size: .88rem; }
@@ -76,26 +97,37 @@
 .agenda-nav { display: none; }
 
 // Paneles
-.dashboard-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; gap: 1rem; }
+// En escritorio: reserva, citas y centros en tres columnas.
+.dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1.2fr) minmax(0, .9fr); align-items: stretch; gap: 1rem; }
+.side-column { display: grid; align-content: start; gap: 1rem; }
 .dashboard section[id] { scroll-margin-block-start: 1rem; }
 .appointment-list, .center-list { display: grid; gap: .7rem; margin: 0; padding: 0; list-style: none; }
 .appointment-card { display: flex; align-items: center; gap: 1rem; padding: .85rem; border: 1px solid v.$color-border; border-radius: v.$radius; }
 .appointment-info { flex: 1; min-width: 0; display: grid; gap: .1rem; }
 .appointment-info span, .appointment-info small { color: v.$color-muted; }
 .empty-state { padding: 2rem 1.25rem; border-radius: v.$radius; background: v.$color-background; color: v.$color-muted; text-align: center; }
-.centers-panel { grid-column: 1 / -1; }
 .center-list { grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); }
-.center-list li { display: grid; gap: .3rem; align-content: start; padding: 1rem 1.1rem; border-radius: v.$radius; background: v.$color-background; overflow-wrap: anywhere; }
+.center-list li { display: grid; gap: .3rem; align-content: start; padding: .75rem .9rem; border-radius: v.$radius; background: v.$color-background; overflow-wrap: anywhere; }
 .center-list span { color: v.$color-muted; }
-.center-summary { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid v.$color-border; }
+.center-summary { margin-top: .9rem; padding-top: .9rem; border-top: 1px solid v.$color-border; }
 .center-summary p { margin-block: .6rem; color: v.$color-muted; }
 .center-summary form { max-width: 36rem; margin-top: 1rem; }
 .center-summary [data-center-totals] > div { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid v.$color-border; }
 
-@media (max-width: 800px) {
-  .dashboard-heading { flex-direction: column-reverse; }
+// Si hay muchas citas, la lista se desplaza dentro de su panel y la página no crece.
+@media (min-width: 1101px) {
+  .appointments-panel { display: flex; flex-direction: column; min-height: 0; }
+  .appointment-list { flex: 1 1 0; align-content: start; min-height: 18rem; overflow-y: auto; }
+}
+@media (max-width: 1100px) {
+  .dashboard-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .dashboard-grid > #reservar { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .dashboard-heading { flex-direction: column; align-items: flex-start; }
   .dashboard-actions { width: 100%; justify-content: space-between; }
   .dashboard-grid { grid-template-columns: minmax(0, 1fr); }
+  .app-form .booking-fields { grid-template-columns: minmax(0, 1fr); }
   .agenda-nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin-block: 0 1rem; }
   .agenda-nav a { color: v.$color-primary-dark; font-weight: 600; }
 }
@@ -103,4 +135,14 @@
   .form-grid { grid-template-columns: 1fr; }
   .appointment-card { flex-wrap: wrap; }
   .appointment-card .button { width: 100%; }
+}
+// Portátiles con poca altura: se compacta para que todo quepa sin desplazarse.
+@media (min-width: 1101px) and (max-height: 880px) {
+  .calendar .calendar-day { height: 2.05rem; }
+  .booking-fields { row-gap: .7rem; }
+  .app-panel { padding-block: .9rem; }
+  .panel-intro { margin-bottom: .6rem; }
+  #reservar .panel-intro p { display: none; }
+  .app-alert { padding-block: .35rem; margin-block: .7rem; }
+  .dashboard-heading { margin-bottom: .7rem; padding-block: .6rem; }
 }

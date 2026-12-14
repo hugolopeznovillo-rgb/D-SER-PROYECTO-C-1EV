@@ -45,10 +45,8 @@ export function DashboardView({
   return (
     <section className="dashboard" aria-labelledby="dashboard-title">
       <div className="dashboard-heading">
-        <div>
-          <h1 id="dashboard-title">Hola, {state.profile.name || state.profile.username}</h1>
-          <NextAppointment appointments={state.appointments} />
-        </div>
+        <h1 id="dashboard-title">Hola, {state.profile.name || state.profile.username}</h1>
+        <NextAppointment appointments={state.appointments} />
         <div className="dashboard-actions">
           <span className={`api-indicator ${state.apiConnected ? 'is-online' : 'is-offline'}`}>
             <span aria-hidden="true" />{state.apiConnected ? 'API conectada' : 'API sin conexión'}
@@ -59,7 +57,6 @@ export function DashboardView({
         </div>
       </div>
       {message && <p className={`app-alert app-alert--${messageType}`} role="status">{message}</p>}
-      <PatientProfile profile={state.profile} />
       <nav className="agenda-nav" aria-label="Secciones de la agenda">
         <a href="#reservar">Reservar cita</a>
         <a href="#mis-citas">Mis citas</a>
@@ -69,10 +66,11 @@ export function DashboardView({
         <section id="reservar" className="app-panel" aria-labelledby="booking-title">
           <div className="panel-intro">
             <h2 id="booking-title">Pide una cita</h2>
-            <p>Selecciona un centro y una hora disponible.</p>
+            <p>Elige centro, día y hora.</p>
           </div>
           <BookingForm
             centers={state.centers}
+            appointments={state.appointments}
             preferredCenter={preferredCenter}
             onBookAppointment={onBookAppointment}
             onExpiredSession={onExpiredSession}
@@ -110,20 +108,23 @@ export function DashboardView({
             )) : <li className="empty-state">Todavía no tienes citas reservadas.</li>}
           </ul>
         </section>
-        <section id="centros" className="app-panel centers-panel" aria-labelledby="centers-title">
-          <div className="panel-intro"><h2 id="centers-title">Centros médicos</h2></div>
-          <ul className="center-list">
-            {state.centers.map((center) => (
-              <li key={center.name}>
-                <strong>{center.name}</strong>
-                <span><MapPin aria-hidden="true" size={15} /> {center.address}</span>
-                {center.phone && <span><Phone aria-hidden="true" size={15} /> {center.phone}</span>}
-              </li>
-            ))}
-          </ul>
-          <CenterActivity onLoadActivity={onLoadActivity} />
-          <CenterForm onCreateCenter={onCreateCenter} />
-        </section>
+        <div className="side-column">
+          <section id="centros" className="app-panel centers-panel" aria-labelledby="centers-title">
+            <div className="panel-intro"><h2 id="centers-title">Centros médicos</h2></div>
+            <ul className="center-list">
+              {state.centers.map((center) => (
+                <li key={center.name}>
+                  <strong>{center.name}</strong>
+                  <span><MapPin aria-hidden="true" size={15} /> {center.address}</span>
+                  {center.phone && <span><Phone aria-hidden="true" size={15} /> {center.phone}</span>}
+                </li>
+              ))}
+            </ul>
+            <CenterActivity onLoadActivity={onLoadActivity} />
+            <CenterForm onCreateCenter={onCreateCenter} />
+          </section>
+          <PatientProfile profile={state.profile} />
+        </div>
       </div>
     </section>
   );

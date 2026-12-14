@@ -26,3 +26,18 @@ export function getDateParts(value) {
 export function isFutureAppointment(value) {
   return parseAppointmentDate(value).isAfter(dayjs());
 }
+
+// Devuelve las 6 semanas (42 días) que muestra el calendario, empezando en lunes.
+export function getCalendarDays(month) {
+  const firstDay = month.startOf('month');
+  const daysBefore = (firstDay.day() + 6) % 7; // day() cuenta desde el domingo.
+  return Array.from({ length: 42 }, (_, index) => firstDay.subtract(daysBefore, 'day').add(index, 'day'));
+}
+
+export function getMonth(value) {
+  return dayjs(value).locale('es').startOf('month');
+}
+
+export function toInputValue(appointmentDate) {
+  return parseAppointmentDate(appointmentDate).format('YYYY-MM-DD');
+}

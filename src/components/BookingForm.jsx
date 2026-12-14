@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api/client.js';
-import { todayAsInputValue } from '../utils/dates.js';
+import { toInputValue } from '../utils/dates.js';
+import { Calendar } from './Calendar.jsx';
 
-export function BookingForm({ centers, preferredCenter, onBookAppointment, onExpiredSession }) {
+export function BookingForm({ centers, appointments, preferredCenter, onBookAppointment, onExpiredSession }) {
   const [center, setCenter] = useState('');
   const [day, setDay] = useState('');
   const [hour, setHour] = useState('');
@@ -60,7 +61,8 @@ export function BookingForm({ centers, preferredCenter, onBookAppointment, onExp
     return () => {
       active = false;
     };
-  }, [center, day, retry, onExpiredSession]);
+    // appointments cambia al reservar o cancelar: así se vuelven a consultar las horas libres.
+  }, [center, day, retry, appointments, onExpiredSession]);
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -77,7 +79,6 @@ export function BookingForm({ centers, preferredCenter, onBookAppointment, onExp
         center,
         date: `${date}/${month}/${year} ${hour}:00:00`,
       });
-      setRetry((value) => value + 1); // Vuelve a consultar las horas libres tras reservar.
     } finally {
       setSubmitting(false);
     }
@@ -103,47 +104,41 @@ export function BookingForm({ centers, preferredCenter, onBookAppointment, onExp
             ))}
           </select>
         </label>
-        <div>
-          <label htmlFor="booking-day">Fecha
-            <input
-              id="booking-day"
-              name="day"
-              type="date"
-              min={todayAsInputValue()}
-              value={day}
-              onChange={(event) => setDay(event.target.value)}
-              required
-            />
-          </label>
-        </div>
-        {hours.length > 0 && (
-          <fieldset className="hour-picker" disabled={loadingHours}>
-            <legend>Hora</legend>
-            {hours.map((value) => (
-              <label key={value}>
-                <input
-                  type="radio"
-                  name="hour"
-                  value={value}
-                  checked={hour === value}
-                  onChange={(event) => setHour(event.target.value)}
-                  required
-                />
-                <span>{value}:00</span>
-              </label>
-            ))}
-          </fieldset>
-        )}
-        <p className="form-note" data-hours-status role="status">{hoursStatus || 'Elige centro y fecha para ver las horas libres.'}</p>
-        {hoursStatus && !loadingHours && !hours.length && center && day && (
-          <button className="text-button" type="button" onClick={() => setRetry((value) => value + 1)}>
-            Volver a consultar horas
+        <Calendar
+          value={day}
+          onChange={setDay}
+          markedDays={appointments.map((appointment) => toInputValue(appointment.date))}
+        />
+        <div className="booking-hours">
+          {hours.length > 0 && (
+            <fieldset className="hour-picker" disabled={loadingHours}>
+              <legend>Hora</legend>
+              {hours.map((value) => (
+                <label key={value}>
+                  <input
+                    type="radio"
+                    name="hour"
+                    value={value}
+                    checked={hour === value}
+                    onChange={(event) => setHour(event.target.value)}
+                    required
+                  />
+                  <span>{value}:00</span>
+                </label>
+              ))}
+            </fieldset>
+          )}
+          <p className="form-note" data-hours-status role="status">{hoursStatus || 'Elige centro y fecha para ver las horas libres.'}</p>
+          {hoursStatus && !loadingHours && !hours.length && center && day && (
+            <button className="text-button" type="button" onClick={() => setRetry((value) => value + 1)}>
+              Volver a consultar horas
+            </button>
+          )}
+          <button className="button button--primary" type="submit" disabled={submitting || loadingHours || !hour}>
+            {submitting ? 'Reservando…' : 'Reservar cita'}
           </button>
-        )}
-        <button className="button button--primary" type="submit" disabled={submitting || loadingHours || !hour}>
-          {submitting ? 'Reservando…' : 'Reservar cita'}
-        </button>
-        {!centers.length && <p className="form-note">La API no ha devuelto centros disponibles.</p>}
+          {!centers.length && <p className="form-note">La API no ha devuelto centros disponibles.</p>}
+        </div>
       </fieldset>
     </form>
   );

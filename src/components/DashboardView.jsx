@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { CalendarX, LogOut } from 'lucide-react';
+import { CalendarX, LogOut, MapPin, Phone } from 'lucide-react';
 import Swal from 'sweetalert2';
-import { formatAppointmentDate } from '../utils/dates.js';
+import { formatAppointmentDate, getDateParts } from '../utils/dates.js';
 import { BookingForm } from './BookingForm.jsx';
 import { CenterActivity } from './CenterActivity.jsx';
 import { CenterForm } from './CenterForm.jsx';
+import { NextAppointment } from './NextAppointment.jsx';
 import { PatientProfile } from './PatientProfile.jsx';
 
 export function DashboardView({
@@ -30,7 +31,7 @@ export function DashboardView({
       focusCancel: true,
       cancelButtonText: 'Conservar cita',
       confirmButtonText: 'Cancelar cita',
-      confirmButtonColor: '#963e37',
+      confirmButtonColor: '#b3372b',
     });
     if (!confirmation.isConfirmed) return;
     setCanceling(`${appointment.date}-${appointment.center}`);
@@ -45,9 +46,8 @@ export function DashboardView({
     <section className="dashboard" aria-labelledby="dashboard-title">
       <div className="dashboard-heading">
         <div>
-          <p className="eyebrow">TU ESPACIO PERSONAL</p>
           <h1 id="dashboard-title">Hola, {state.profile.name || state.profile.username}</h1>
-          <p>Consulta tu agenda o elige un centro para reservar.</p>
+          <NextAppointment appointments={state.appointments} />
         </div>
         <div className="dashboard-actions">
           <span className={`api-indicator ${state.apiConnected ? 'is-online' : 'is-offline'}`}>
@@ -68,7 +68,6 @@ export function DashboardView({
       <div className="dashboard-grid">
         <section id="reservar" className="app-panel" aria-labelledby="booking-title">
           <div className="panel-intro">
-            <p className="eyebrow">RESERVA</p>
             <h2 id="booking-title">Pide una cita</h2>
             <p>Selecciona un centro y una hora disponible.</p>
           </div>
@@ -81,14 +80,17 @@ export function DashboardView({
         </section>
         <section id="mis-citas" className="app-panel appointments-panel" aria-labelledby="appointments-title">
           <div className="panel-intro">
-            <p className="eyebrow">AGENDA</p>
             <h2 id="appointments-title">Mis citas</h2>
             <p>{state.appointments.length} {state.appointments.length === 1 ? 'cita reservada' : 'citas reservadas'}</p>
           </div>
           <ul className="appointment-list">
             {state.appointments.length ? state.appointments.map((appointment) => (
               <li className="appointment-card" key={`${appointment.date}-${appointment.center}`}>
-                <div>
+                <div className="date-tile" aria-hidden="true">
+                  <strong>{getDateParts(appointment.date).day}</strong>
+                  <span>{getDateParts(appointment.date).month}</span>
+                </div>
+                <div className="appointment-info">
                   <strong>{formatAppointmentDate(appointment.date)}</strong>
                   <span>{appointment.center}</span>
                   {appointment.created_at && (
@@ -110,6 +112,15 @@ export function DashboardView({
         </section>
         <section id="centros" className="app-panel centers-panel" aria-labelledby="centers-title">
           <div className="panel-intro"><h2 id="centers-title">Centros médicos</h2></div>
+          <ul className="center-list">
+            {state.centers.map((center) => (
+              <li key={center.name}>
+                <strong>{center.name}</strong>
+                <span><MapPin aria-hidden="true" size={15} /> {center.address}</span>
+                {center.phone && <span><Phone aria-hidden="true" size={15} /> {center.phone}</span>}
+              </li>
+            ))}
+          </ul>
           <CenterActivity onLoadActivity={onLoadActivity} />
           <CenterForm onCreateCenter={onCreateCenter} />
         </section>

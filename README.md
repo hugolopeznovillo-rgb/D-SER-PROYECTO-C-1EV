@@ -1,4 +1,4 @@
-# D-SER · Gestión de citas médicas
+# Agenda Médica · Gestión de citas
 
 Aplicación de gestión de citas médicas con React y Vite, conectada a la [API de citas en Flask](https://github.com/andriufit/api-citas-flask), MongoDB y Nginx mediante Docker Compose.
 
@@ -77,7 +77,7 @@ Consultar [la configuración y verificación de la API](docs/API_SETUP.md).
 
 Para seguir una reserva, empieza en `index.html`, que carga `src/main.jsx`; este monta `src/App.jsx`, donde está `handleBookAppointment`. `src/components/BookingForm.jsx` recoge el centro, la fecha y la hora; `api.createAppointment` en `src/api/client.js` envía la petición a Flask. La respuesta actualiza la agenda.
 
-La interfaz se compone de `AuthView` y `DashboardView`, componentes React en `src/components/`. `DashboardView` reúne `PatientProfile`, `BookingForm`, `CenterActivity` y `CenterForm`. El formulario de reservas consulta las horas disponibles al cambiar el centro o la fecha. Day.js da formato en español a las fechas, SweetAlert2 confirma las cancelaciones y Lucide React proporciona los iconos de las acciones.
+La interfaz se compone de `AuthView` y `DashboardView`, componentes React en `src/components/`. `DashboardView` reúne `NextAppointment`, `PatientProfile`, `BookingForm`, `CenterActivity` y `CenterForm`. El formulario de reservas consulta las horas disponibles al cambiar el centro o la fecha. Day.js da formato en español a las fechas, SweetAlert2 confirma las cancelaciones y Lucide React proporciona los iconos de las acciones.
 
 `index.html` contiene la estructura semántica y referencia el favicon `public/logo.svg`. React gestiona el estado de la interfaz y Vite compila los módulos JSX y SCSS.
 

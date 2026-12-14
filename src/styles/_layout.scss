@@ -1,25 +1,24 @@
 @use 'variables' as v;
 
-.page-header, .page-content, .page-footer { padding-inline: clamp(1.25rem, 4vw, 5rem); }
+.page-header, .page-content, .page-footer { padding-inline: clamp(1rem, 4vw, 4rem); }
 .page-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  padding-block: 1.4rem;
+  padding-block: .9rem;
   border-bottom: 1px solid v.$color-border;
   background: v.$color-surface;
 }
-.brand { display: inline-flex; align-items: center; gap: .8rem; text-decoration: none; }
+.brand { display: inline-flex; align-items: center; gap: .75rem; text-decoration: none; }
 .brand-copy { display: flex; flex-direction: column; }
-.brand-copy strong { font-size: 1.7rem; letter-spacing: -.07em; line-height: 1.1; }
-.brand-copy > span { font-size: .75rem; color: #63756e; margin-top: .2rem; }
-.header-caption { color: #63756e; font-size: .8rem; }
-.page-content { flex: 1; display: flex; flex-direction: column; padding-block: clamp(1.5rem, 3vw, 3rem); gap: clamp(2rem, 3vw, 3rem); }
-.page-footer { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.1rem; font-size: .75rem; color: #63756e; border-top: 1px solid v.$color-border; }
+.brand-copy strong { font-size: 1.2rem; letter-spacing: -.02em; line-height: 1.2; }
+.brand-copy > span, .header-caption { color: v.$color-muted; font-size: .85rem; }
+.page-content { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: clamp(1.25rem, 3vw, 2.5rem); }
+.page-footer { padding-block: 1rem; color: v.$color-muted; font-size: .85rem; border-top: 1px solid v.$color-border; }
+.skip-link { position: absolute; left: 1rem; top: -5rem; padding: .7rem; background: white; z-index: 3; }
+.skip-link:focus { top: .5rem; }
+
 @media (max-width: 600px) {
-  .page-header { padding-block: 1rem; }
   .header-caption { display: none; }
-  .brand img { width: 44px; height: 44px; }
-  .page-footer { flex-direction: column; gap: .2rem; }
 }

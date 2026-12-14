@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { CalendarCheck, Clock, Hospital } from 'lucide-react';
 import { todayAsInputValue } from '../utils/dates.js';
 
 export function AuthView({ mode, message, messageType, submitting, onSubmit, onModeChange }) {
@@ -8,23 +9,16 @@ export function AuthView({ mode, message, messageType, submitting, onSubmit, onM
   return (
     <section className="auth-layout" aria-labelledby="auth-title">
       <aside className="auth-story" aria-labelledby="story-title">
-        <p className="auth-kicker">D-SER · SERVICIOS AL PACIENTE</p>
-        <h2 id="story-title">Portal de citas médicas</h2>
-        <p>Consulta las horas disponibles por centro, reserva una visita y revisa tus citas desde tu cuenta.</p>
-        <div className="auth-art" aria-hidden="true">
-          <div className="auth-orbit" />
-          <div className="auth-calendar">
-            <span>AGENDA MÉDICA</span>
-            <strong>Consultas</strong>
-            <div>Reserva · Consulta · Cancelación</div>
-          </div>
-          <span className="auth-art-badge">Centros médicos</span>
-        </div>
-        <p className="auth-story-note">Acceso con cuenta de paciente.</p>
+        <h2 id="story-title">Tu próxima consulta, reservada en un minuto.</h2>
+        <p>Elige centro, mira qué horas quedan libres y confirma tu cita.</p>
+        <ul className="auth-features">
+          <li><Hospital aria-hidden="true" size={20} /> Todos los centros en un mismo lugar</li>
+          <li><Clock aria-hidden="true" size={20} /> Solo ves las horas que están libres</li>
+          <li><CalendarCheck aria-hidden="true" size={20} /> Cancela cuando lo necesites</li>
+        </ul>
       </aside>
       <div className="auth-panel app-panel">
         <div className="auth-heading">
-          <p className="eyebrow">TU ESPACIO PERSONAL</p>
           <h1 id="auth-title">{isRegister ? 'Crear cuenta' : 'Iniciar sesión'}</h1>
           <p>{isRegister
             ? 'Crea tu cuenta para organizar tus próximas citas.'
@@ -100,7 +94,6 @@ export function AuthView({ mode, message, messageType, submitting, onSubmit, onM
             </div>
             <button className="button button--primary auth-submit" type="submit">
               {submitting ? 'Conectando…' : isRegister ? 'Crear mi cuenta' : 'Entrar en mi cuenta'}
-              {' '}<span aria-hidden="true">→</span>
             </button>
           </fieldset>
           <p className="auth-progress" role="status" aria-live="polite">

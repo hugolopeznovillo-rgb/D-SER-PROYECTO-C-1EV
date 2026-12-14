@@ -56,7 +56,7 @@ La interfaz permite registrarse e iniciar sesión, consultar perfil y centros, r
 | Reservar cita | `POST /date/create` | JWT |
 | Cancelar cita propia | `POST /date/delete` | JWT |
 
-Al elegir centro y fecha, la interfaz consulta `POST /date/getByDay` con el campo `day` en formato `DD/MM/YYYY`. El selector ofrece las horas futuras de 08:00 a 17:00 que siguen libres en ese centro. Al desplegar «Ver actividad por centro», se consulta `GET /dates` y se muestra el número de reservas por centro.
+Al elegir centro y fecha, la interfaz consulta `POST /date/getByDay` con el campo `day` en formato `DD/MM/YYYY`. El formulario muestra como botones las horas futuras de 08:00 a 17:00 que siguen libres en ese centro. Al desplegar «Ver actividad por centro», se consulta `GET /dates` y se muestra el número de reservas por centro.
 
 ## Verificación manual
 
@@ -64,7 +64,7 @@ Se verificó el arranque en una carpeta temporal con los archivos de entrega, la
 
 En Chrome se simularon respuestas 401 al crear un centro, consultar horas y abrir la actividad. En los tres casos se eliminó el token y apareció el formulario de acceso. Con una respuesta de reserva retardada se comprobó el bloqueo de los campos y un único envío. Una hora pasada mostró el aviso con estilo de error.
 
-**Campos utilizados.** En el registro, el navegador convierte la fecha de nacimiento opcional al formato `DD/MM/YYYY` de Flask. «Mi perfil» muestra usuario, nombre, apellidos, fecha de nacimiento, correo y teléfono de la sesión. El selector de centros incluye nombre, dirección y teléfono cuando están disponibles. Cada cita propia muestra centro, fecha y momento de creación. El resumen global solo cuenta reservas por centro. Flask filtra las canceladas antes de responder.
+**Campos utilizados.** En el registro, el navegador convierte la fecha de nacimiento opcional al formato `DD/MM/YYYY` de Flask. «Mi perfil» muestra usuario, nombre, apellidos, fecha de nacimiento, correo y teléfono de la sesión. La lista de centros muestra nombre, dirección y teléfono cuando están disponibles. Cada cita propia muestra centro, fecha y momento de creación. El resumen global solo cuenta reservas por centro. Flask filtra las canceladas antes de responder.
 
 Se comprobó en Chrome el registro con apellidos y fecha de nacimiento, el inicio de sesión y la lectura de ambos campos desde el perfil real. Se retiró la cuenta de prueba.
 

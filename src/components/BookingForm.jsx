@@ -98,12 +98,12 @@ export function BookingForm({ centers, preferredCenter, onBookAppointment, onExp
             <option value="">Selecciona un centro</option>
             {centers.map((item) => (
               <option key={item.name} value={item.name}>
-                {[item.name, item.address, item.phone].filter(Boolean).join(' · ')}
+                {item.name}
               </option>
             ))}
           </select>
         </label>
-        <div className="form-grid">
+        <div>
           <label htmlFor="booking-day">Fecha
             <input
               id="booking-day"
@@ -115,21 +115,26 @@ export function BookingForm({ centers, preferredCenter, onBookAppointment, onExp
               required
             />
           </label>
-          <label htmlFor="booking-hour">Hora
-            <select
-              id="booking-hour"
-              name="hour"
-              value={hour}
-              onChange={(event) => setHour(event.target.value)}
-              required
-              disabled={loadingHours || !hours.length}
-            >
-              <option value="">{loadingHours ? 'Consultando horas…' : 'Elige centro y fecha'}</option>
-              {hours.map((value) => <option key={value} value={value}>{value}:00</option>)}
-            </select>
-          </label>
         </div>
-        <p className="form-note" data-hours-status role="status">{hoursStatus}</p>
+        {hours.length > 0 && (
+          <fieldset className="hour-picker" disabled={loadingHours}>
+            <legend>Hora</legend>
+            {hours.map((value) => (
+              <label key={value}>
+                <input
+                  type="radio"
+                  name="hour"
+                  value={value}
+                  checked={hour === value}
+                  onChange={(event) => setHour(event.target.value)}
+                  required
+                />
+                <span>{value}:00</span>
+              </label>
+            ))}
+          </fieldset>
+        )}
+        <p className="form-note" data-hours-status role="status">{hoursStatus || 'Elige centro y fecha para ver las horas libres.'}</p>
         {hoursStatus && !loadingHours && !hours.length && center && day && (
           <button className="text-button" type="button" onClick={() => setRetry((value) => value + 1)}>
             Volver a consultar horas

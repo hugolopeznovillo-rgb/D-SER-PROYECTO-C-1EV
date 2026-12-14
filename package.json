@@ -1,5 +1,5 @@
 {
-  "name": "d-ser-proyecto-citas",
+  "name": "agenda-medica",
   "private": true,
   "version": "0.0.0",
   "description": "Proyecto académico de gestión de citas médicas con React, Vite y una API Flask.",

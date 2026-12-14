@@ -32,11 +32,13 @@ docker compose -f backend/api-citas-flask/docker-compose.yml down
 
 Swagger: `http://localhost:5001/apidocs/`. El proyecto incluye los centros de ejemplo y el usuario local `admin` / `admin123`; cambia esas credenciales antes de cualquier despliegue no local.
 
+`npm start`, en la raíz, automatiza estos pasos: `scripts/levantar-api.mjs` comprueba Docker, descarga la API si falta y espera a que los contenedores estén listos. `npm run api:logs` y `npm run api:stop` muestran los registros y detienen los servicios.
+
 ## Integración disponible
 
 El cliente de `src/api/client.js` envía el token JWT en `Authorization: Bearer ...` a las rutas protegidas. La sesión se conserva en `sessionStorage`. El formulario de acceso se muestra sin esperar al backend; si existe una sesión, se intenta recuperar el perfil y la agenda. Las peticiones tienen un tiempo máximo de espera de 15 segundos para recibir respuesta.
 
-La vista de acceso y registro está en `src/components/AuthView.jsx`, implementada como componente React. Permite mostrar u ocultar la contraseña y conserva los campos cuando falla un envío. Durante la petición se bloquean el formulario y el cambio entre acceso y registro para evitar envíos duplicados. `src/main.jsx` coordina el estado de la sesión y la comunicación con la API; `DashboardView.jsx` contiene los formularios y las vistas de agenda.
+La vista de acceso y registro está en `src/components/AuthView.jsx`, implementada como componente React. Permite mostrar u ocultar la contraseña y conserva los campos cuando falla un envío. Durante la petición se bloquean el formulario y el cambio entre acceso y registro para evitar envíos duplicados. `src/App.jsx` coordina el estado de la sesión y la comunicación con la API; `DashboardView.jsx` muestra la agenda y reúne los formularios `BookingForm.jsx` y `CenterForm.jsx`.
 
 La interfaz permite registrarse e iniciar sesión, consultar perfil y centros, reservar citas futuras y cancelar las propias. El alta de cita convierte la fecha del formulario al formato que exige la API (`DD/MM/YYYY HH:00:00`).
 
